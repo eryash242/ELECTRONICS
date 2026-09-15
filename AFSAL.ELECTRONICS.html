@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electronics World – Explore the Universe of Electronics</title>
+<meta name="description" content="Electronics World is an interactive electronics knowledge platform for components, circuits, projects, calculators and engineering concepts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0E16; --panel:#10161F; --panel2:#161D29; --panel3:#1C2534;
+  --border:rgba(140,166,199,.16); --border-strong:rgba(140,166,199,.30);
+  --text:#E7ECF3; --dim:#93A1B7; --dim2:#6C7A90;
+  --accent:#49D3FF; --accent-dim:rgba(73,211,255,.14);
+  --amber:#FF8A3D; --amber-dim:rgba(255,138,61,.14);
+  --good:#5FE3A1; --warn:#FFD166; --danger:#FF6B6B;
+  --r-sm:4px; --r-md:8px; --r-lg:14px;
+  --disp:'Space Grotesk',sans-serif; --body:'Inter',sans-serif; --mono:'JetBrains Mono',monospace;
+}
+html[data-theme="light"]{
+  --bg:#F2F4F8; --panel:#FFFFFF; --panel2:#EDF1F6; --panel3:#E4E9F0;
+  --border:rgba(20,30,45,.12); --border-strong:rgba(20,30,45,.22);
+  --text:#121821; --dim:#54607A; --dim2:#7A8497;
+  --accent:#0B84A5; --accent-dim:rgba(11,132,165,.10);
+  --amber:#C65A17; --amber-dim:rgba(198,90,23,.10);
+  --good:#1E9E68; --warn:#B8860B; --danger:#C43E3E;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important;} }
+body{
+  background:var(--bg); color:var(--text); font-family:var(--body);
+  line-height:1.55; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+img,svg{display:block; max-width:100%;}
+a{color:inherit; text-decoration:none;}
+button{font-family:inherit; cursor:pointer;}
+input,select,textarea{font-family:inherit;}
+:focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+.wrap{max-width:1180px; margin:0 auto; padding:0 28px;}
+.mono{font-family:var(--mono);}
+.section{padding:96px 0;}
+.section-head{max-width:640px; margin-bottom:44px;}
+.section-head .kicker{font-family:var(--mono); font-size:12.5px; color:var(--accent); letter-spacing:.02em; margin-bottom:10px; display:block;}
+.section-head h2{font-family:var(--disp); font-size:clamp(28px,3.4vw,40px); font-weight:600; letter-spacing:-.01em; margin-bottom:12px;}
+.section-head p{color:var(--dim); font-size:16px; max-width:56ch;}
+.divider{height:1px; background:var(--border); width:100%;}
+.btn{display:inline-flex; align-items:center; gap:8px; padding:12px 22px; border-radius:var(--r-sm); font-weight:600; font-size:14.5px; border:1px solid transparent; transition:.15s ease;}
+.btn-primary{background:var(--accent); color:#00111A;}
+html[data-theme="light"] .btn-primary{color:#fff;}
+.btn-primary:hover{filter:brightness(1.08);}
+.btn-ghost{background:transparent; border-color:var(--border-strong); color:var(--text);}
+.btn-ghost:hover{border-color:var(--accent); color:var(--accent);}
+.chip{display:inline-flex; align-items:center; padding:6px 14px; border:1px solid var(--border); border-radius:100px; font-size:13px; color:var(--dim); background:var(--panel2); transition:.15s;}
+.chip:hover, .chip.active{border-color:var(--accent); color:var(--accent); background:var(--accent-dim);}
+.card{background:var(--panel); border:1px solid var(--border); border-radius:var(--r-md); padding:22px; transition:border-color .15s, transform .15s;}
+.card:hover{border-color:var(--border-strong);}
+.trace-bg{position:absolute; inset:0; pointer-events:none; opacity:.5;}
+
+/* ===== NAV ===== */
+header.nav{position:sticky; top:0; z-index:100; background:rgba(10,14,22,.82); backdrop-filter:blur(14px); border-bottom:1px solid var(--border);}
+html[data-theme="light"] header.nav{background:rgba(242,244,248,.86);}
+.nav-inner{display:flex; align-items:center; justify-content:space-between; padding:14px 28px; max-width:1180px; margin:0 auto;}
+.logo{display:flex; align-items:center; gap:9px; font-family:var(--disp); font-weight:700; font-size:18px;}
+.logo svg{width:22px; height:22px;}
+.nav-links{display:flex; gap:26px; align-items:center;}
+.nav-links a{font-size:14.5px; color:var(--dim); transition:.15s;}
+.nav-links a:hover{color:var(--text);}
+.nav-actions{display:flex; align-items:center; gap:14px;}
+.icon-btn{width:36px; height:36px; display:flex; align-items:center; justify-content:center; border-radius:var(--r-sm); border:1px solid var(--border); background:var(--panel2); color:var(--dim); position:relative;}
+.icon-btn:hover{color:var(--accent); border-color:var(--accent);}
+.icon-btn svg{width:17px; height:17px;}
+.bookmark-count{position:absolute; top:-6px; right:-6px; background:var(--amber); color:#1a0d02; font-size:10px; font-weight:700; width:16px; height:16px; border-radius:50%; display:flex; align-items:center; justify-content:center;}
+.hamburger{display:none;}
+@media (max-width:880px){
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .nav-links.mobile-open{
+    display:flex; flex-direction:column; position:fixed; top:65px; left:0; right:0;
+    background:var(--panel); border-bottom:1px solid var(--border); padding:18px 28px; gap:16px; z-index:99;
+  }
+}
+
+/* ===== HERO ===== */
+.hero{position:relative; padding:90px 0 70px; overflow:hidden;}
+.hero-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:50px; align-items:center;}
+@media (max-width:920px){.hero-grid{grid-template-columns:1fr;}}
+.hero .eyebrow{font-family:var(--mono); font-size:13px; color:var(--accent); margin-bottom:18px; display:block;}
+.hero h1{font-family:var(--disp); font-weight:700; font-size:clamp(38px,5.4vw,62px); line-height:1.03; letter-spacing:-.02em; margin-bottom:16px;}
+.hero .sub{font-family:var(--disp); font-size:clamp(17px,2vw,21px); color:var(--accent); margin-bottom:18px; font-weight:500;}
+.hero p.desc{color:var(--dim); font-size:16.5px; max-width:52ch; margin-bottom:34px;}
+.search-box{position:relative; margin-bottom:16px;}
+.search-inner{display:flex; align-items:center; background:var(--panel); border:1px solid var(--border-strong); border-radius:var(--r-md); padding:6px 6px 6px 18px; gap:10px;}
+.search-inner:focus-within{border-color:var(--accent);}
+.search-inner svg{width:18px; height:18px; color:var(--dim); flex-shrink:0;}
+.search-inner input{flex:1; background:transparent; border:none; color:var(--text); font-size:15.5px; padding:12px 0; outline:none;}
+.search-inner input::placeholder{color:var(--dim2);}
+.search-inner button{background:var(--accent); color:#00111A; border:none; padding:11px 22px; border-radius:var(--r-sm); font-weight:700; font-size:14px; white-space:nowrap;}
+html[data-theme="light"] .search-inner button{color:#fff;}
+.suggest-row{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:6px;}
+.suggest-row span{font-size:13px; color:var(--dim2); margin-right:2px;}
+#search-results-panel{margin-top:18px; background:var(--panel); border:1px solid var(--border); border-radius:var(--r-md); padding:0; display:none; overflow:hidden;}
+#search-results-panel.open{display:block;}
+.sr-tabs{display:flex; border-bottom:1px solid var(--border); overflow-x:auto;}
+.sr-tab{padding:12px 16px; font-size:13px; color:var(--dim); white-space:nowrap; border-bottom:2px solid transparent; cursor:pointer;}
+.sr-tab.active{color:var(--accent); border-color:var(--accent);}
+.sr-body{padding:18px; max-height:360px; overflow-y:auto;}
+.sr-item{padding:10px 0; border-bottom:1px solid var(--border); cursor:pointer;}
+.sr-item:last-child{border-bottom:none;}
+.sr-item h4{font-size:14.5px; margin-bottom:3px;}
+.sr-item p{font-size:13px; color:var(--dim);}
+.sr-empty{color:var(--dim2); font-size:14px; padding:20px 0; text-align:center;}
+
+/* hero visual */
+.hero-visual{position:relative; aspect-ratio:1/1; max-width:460px; margin:0 auto;}
+.pcb-svg{width:100%; height:100%;}
+.trace{stroke:var(--border-strong); stroke-width:1.5; fill:none;}
+.trace-live{stroke:var(--accent); stroke-width:1.5; fill:none; stroke-dasharray:6 10; animation:dash 3.2s linear infinite;}
+@keyframes dash{to{stroke-dashoffset:-160;}}
+.node{fill:var(--panel2); stroke:var(--border-strong); stroke-width:1;}
+.node-glow{fill:var(--accent); opacity:.85;}
+.float{animation:floaty 5s ease-in-out infinite;}
+@keyframes floaty{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+
+/* ===== UNIVERSE ===== */
+.universe-wrap{display:grid; grid-template-columns:1.1fr .9fr; gap:36px; align-items:center;}
+@media (max-width:880px){.universe-wrap{grid-template-columns:1fr;}}
+.universe-svg{width:100%; height:auto;}
+.u-node{cursor:pointer;}
+.u-node circle{fill:var(--panel2); stroke:var(--border-strong); transition:.2s;}
+.u-node:hover circle, .u-node.active circle{stroke:var(--accent); fill:var(--accent-dim);}
+.u-node text{fill:var(--text); font-family:var(--body); font-size:12px;}
+.u-link{stroke:var(--border); stroke-width:1;}
+.u-detail{background:var(--panel); border:1px solid var(--border); border-radius:var(--r-md); padding:26px; min-height:220px;}
+.u-detail h3{font-family:var(--disp); font-size:20px; margin-bottom:10px;}
+.u-detail p{color:var(--dim); font-size:14.5px; margin-bottom:14px;}
+.u-detail .tags{display:flex; flex-wrap:wrap; gap:8px;}
+
+/* ===== GRIDS / CARDS ===== */
+.grid{display:grid; gap:16px;}
+.grid-4{grid-template-columns:repeat(4,1fr);}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+@media (max-width:920px){.grid-4{grid-template-columns:repeat(2,1fr);} .grid-3{grid-template-columns:repeat(2,1fr);}}
+@media (max-width:600px){.grid-4,.grid-3,.grid-2{grid-template-columns:1fr;}}
+
+.cat-tabs{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:26px;}
+.comp-card{cursor:pointer;}
+.comp-card .cc-top{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px;}
+.comp-card .cc-sym{width:40px; height:40px; display:flex; align-items:center; justify-content:center; background:var(--panel2); border-radius:var(--r-sm); color:var(--accent);}
+.comp-card h4{font-family:var(--disp); font-size:16px; margin-bottom:4px;}
+.comp-card .cc-cat{font-size:12px; color:var(--dim2); font-family:var(--mono);}
+.comp-card p{font-size:13.5px; color:var(--dim); margin-top:8px;}
+.bookmark-btn{background:transparent; border:none; color:var(--dim2); padding:4px;}
+.bookmark-btn.saved{color:var(--amber);}
+.bookmark-btn svg{width:17px; height:17px;}
+
+/* ===== MODAL ===== */
+.modal-overlay{position:fixed; inset:0; background:rgba(4,6,10,.7); z-index:200; display:none; align-items:flex-start; justify-content:center; padding:60px 20px; overflow-y:auto;}
+html[data-theme="light"] .modal-overlay{background:rgba(20,25,35,.5);}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--panel); border:1px solid var(--border-strong); border-radius:var(--r-lg); max-width:640px; width:100%; padding:32px; position:relative;}
+.modal-close{position:absolute; top:18px; right:18px; width:32px; height:32px; display:flex; align-items:center; justify-content:center; border-radius:var(--r-sm); background:var(--panel2); border:1px solid var(--border); color:var(--dim);}
+.modal-close:hover{color:var(--accent);}
+.modal h3{font-family:var(--disp); font-size:26px; margin-bottom:4px;}
+.modal .m-cat{color:var(--accent); font-family:var(--mono); font-size:13px; margin-bottom:18px; display:block;}
+.modal-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px 24px; margin:18px 0;}
+.modal-grid .mg-item{border-bottom:1px solid var(--border); padding-bottom:8px;}
+.modal-grid .mg-item .lbl{font-size:11.5px; color:var(--dim2); font-family:var(--mono); display:block; margin-bottom:2px;}
+.modal-grid .mg-item .val{font-size:14px;}
+.modal p.long{color:var(--dim); font-size:14.5px; margin:14px 0;}
+.modal .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:6px;}
+
+/* ===== LAB ===== */
+.lab-tools{display:grid; grid-template-columns:repeat(2,1fr); gap:22px;}
+@media (max-width:880px){.lab-tools{grid-template-columns:1fr;}}
+.tool-panel h4{font-family:var(--disp); font-size:17px; margin-bottom:4px;}
+.tool-panel .tool-desc{font-size:13px; color:var(--dim); margin-bottom:18px;}
+.slider-row{margin-bottom:16px;}
+.slider-row label{display:flex; justify-content:space-between; font-size:13.5px; margin-bottom:6px; color:var(--dim);}
+.slider-row .readout{font-family:var(--mono); color:var(--text); font-weight:600;}
+input[type=range]{width:100%; accent-color:var(--accent); background:transparent;}
+.result-line{display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-top:1px solid var(--border); margin-top:10px;}
+.result-line .rl-label{font-size:13.5px; color:var(--dim);}
+.result-line .rl-val{font-family:var(--mono); font-size:17px; font-weight:600; color:var(--accent);}
+.led-view{display:flex; align-items:center; justify-content:center; padding:24px 0;}
+.led-bulb{width:52px; height:52px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #3a1400, #1a0a02); border:2px solid #4a2410; transition:.2s;}
+.led-bulb.off{opacity:.5;}
+.led-bulb.dim{background:radial-gradient(circle at 35% 30%, var(--amber), #7a3d10); box-shadow:0 0 14px 2px rgba(255,138,61,.35);}
+.led-bulb.normal{background:radial-gradient(circle at 35% 30%, #ffb066, var(--amber)); box-shadow:0 0 26px 6px rgba(255,138,61,.55);}
+.led-bulb.bright{background:radial-gradient(circle at 35% 30%, #fff, #ffcf8f); box-shadow:0 0 42px 12px rgba(255,180,90,.8);}
+.led-status{text-align:center; font-family:var(--mono); font-size:13px; color:var(--dim); margin-top:8px;}
+
+/* calculators */
+.calc-tabs{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:22px;}
+.calc-panel{display:none;}
+.calc-panel.active{display:grid; grid-template-columns:1fr 1fr; gap:30px;}
+@media (max-width:760px){.calc-panel.active{grid-template-columns:1fr;}}
+.field-row{margin-bottom:14px;}
+.field-row label{display:block; font-size:13px; color:var(--dim); margin-bottom:5px;}
+.field-row input, .field-row select{width:100%; padding:10px 12px; background:var(--panel2); border:1px solid var(--border); border-radius:var(--r-sm); color:var(--text); font-size:14.5px;}
+.field-row input:focus, .field-row select:focus{border-color:var(--accent);}
+.calc-output{background:var(--panel2); border:1px solid var(--border); border-radius:var(--r-md); padding:20px;}
+.calc-output .co-big{font-family:var(--mono); font-size:30px; color:var(--accent); font-weight:600;}
+.calc-output .co-label{font-size:12.5px; color:var(--dim2); margin-bottom:4px;}
+.calc-output .co-note{font-size:13px; color:var(--dim); margin-top:10px;}
+
+/* resistor tool */
+.resistor-tool{display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:center;}
+@media (max-width:840px){.resistor-tool{grid-template-columns:1fr;}}
+.resistor-visual{display:flex; align-items:center; justify-content:center; padding:20px;}
+.band-selects{display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-bottom:16px;}
+.mode-toggle{display:flex; gap:8px; margin-bottom:20px;}
+
+/* symbols */
+.symbol-card{display:flex; flex-direction:column; align-items:center; gap:10px; padding:20px 12px; cursor:pointer;}
+.symbol-card svg{width:52px; height:36px; color:var(--text);}
+.symbol-card span{font-size:12.5px; color:var(--dim); text-align:center;}
+
+/* academy */
+.academy-cols{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+@media (max-width:880px){.academy-cols{grid-template-columns:1fr;}}
+.academy-col h3{font-family:var(--disp); font-size:17px; margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--border);}
+.topic-row{display:flex; justify-content:space-between; align-items:center; padding:9px 0; font-size:14px; color:var(--dim); border-bottom:1px solid var(--border);}
+.topic-row:last-child{border-bottom:none;}
+.progress-card{margin-top:22px; padding:18px;}
+.progress-card .pc-top{display:flex; justify-content:space-between; font-size:13.5px; margin-bottom:8px;}
+.bar{height:6px; background:var(--panel2); border-radius:3px; overflow:hidden;}
+.bar-fill{height:100%; background:var(--accent);}
+
+/* projects */
+.filter-row{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:26px;}
+.proj-card .pc-diff{display:inline-block; font-size:11px; padding:3px 9px; border-radius:100px; font-family:var(--mono);}
+.diff-beginner{background:rgba(95,227,161,.14); color:var(--good);}
+.diff-intermediate{background:rgba(255,209,102,.14); color:var(--warn);}
+.diff-advanced{background:rgba(255,107,107,.14); color:var(--danger);}
+.proj-card h4{font-family:var(--disp); font-size:16.5px; margin:10px 0 6px;}
+.proj-card p{font-size:13.5px; color:var(--dim); margin-bottom:12px;}
+.proj-meta{display:flex; justify-content:space-between; font-size:12.5px; color:var(--dim2); border-top:1px solid var(--border); padding-top:10px; font-family:var(--mono);}
+
+/* comparison */
+.compare-heads{display:grid; grid-template-columns:1fr auto 1fr; gap:16px; align-items:center; margin-bottom:20px;}
+.compare-table{width:100%; border-collapse:collapse;}
+.compare-table td{padding:12px 14px; border-bottom:1px solid var(--border); font-size:14px; vertical-align:top;}
+.compare-table td:first-child{color:var(--dim2); font-family:var(--mono); font-size:12px; width:22%;}
+.vs-badge{width:34px; height:34px; border-radius:50%; background:var(--panel2); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:11px; color:var(--dim); margin:0 auto;}
+
+/* discoveries */
+.disc-tag{font-size:11px; color:var(--dim2); font-family:var(--mono);}
+
+/* electro ai */
+.ai-panel{background:var(--panel); border:1px solid var(--border); border-radius:var(--r-lg); overflow:hidden;}
+.ai-head{padding:16px 22px; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:10px;}
+.ai-dot{width:8px; height:8px; border-radius:50%; background:var(--good); box-shadow:0 0 6px var(--good);}
+.ai-body{padding:22px; min-height:220px; max-height:340px; overflow-y:auto;}
+.ai-msg{max-width:80%; padding:11px 15px; border-radius:var(--r-md); margin-bottom:12px; font-size:14.5px; line-height:1.5;}
+.ai-msg.bot{background:var(--panel2); border:1px solid var(--border);}
+.ai-msg.user{background:var(--accent-dim); border:1px solid var(--accent); margin-left:auto; color:var(--text);}
+.ai-suggest{display:flex; flex-wrap:wrap; gap:8px; padding:0 22px 18px;}
+.ai-input-row{display:flex; gap:10px; padding:16px 22px; border-top:1px solid var(--border);}
+.ai-input-row input{flex:1; background:var(--panel2); border:1px solid var(--border); border-radius:var(--r-sm); padding:11px 14px; color:var(--text);}
+
+/* about */
+.about-grid{display:grid; grid-template-columns:.85fr 1.15fr; gap:44px; align-items:center;}
+@media (max-width:840px){.about-grid{grid-template-columns:1fr;}}
+.avatar-ph{width:170px; height:170px; border-radius:50%; border:2px dashed var(--border-strong); display:flex; align-items:center; justify-content:center; color:var(--dim2); font-family:var(--mono); font-size:12px; text-align:center; margin-bottom:20px; padding:10px;}
+.social-row{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;}
+.skill-bars{display:grid; gap:14px; margin-top:20px;}
+.skill-bar-row .sbr-top{display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px; color:var(--dim);}
+
+/* contact */
+.contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+@media (max-width:640px){.contact-grid{grid-template-columns:1fr;}}
+.form-status{margin-top:14px; font-size:13.5px; display:none; padding:10px 14px; border-radius:var(--r-sm);}
+.form-status.show{display:block;}
+.form-status.ok{background:rgba(95,227,161,.12); color:var(--good); border:1px solid rgba(95,227,161,.3);}
+.form-status.err{background:rgba(255,107,107,.12); color:var(--danger); border:1px solid rgba(255,107,107,.3);}
+
+/* my electronics drawer */
+.drawer-overlay{position:fixed; inset:0; background:rgba(4,6,10,.6); z-index:210; display:none;}
+.drawer-overlay.open{display:block;}
+.drawer{position:fixed; top:0; right:0; height:100%; width:min(380px,92vw); background:var(--panel); border-left:1px solid var(--border-strong); z-index:211; transform:translateX(100%); transition:transform .25s ease; padding:24px; overflow-y:auto;}
+.drawer.open{transform:translateX(0);}
+.drawer h3{font-family:var(--disp); font-size:20px; margin-bottom:18px;}
+.drawer-item{display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid var(--border);}
+.drawer-item .di-title{font-size:14px;}
+.drawer-item .di-type{font-size:11px; color:var(--dim2); font-family:var(--mono);}
+.drawer-empty{color:var(--dim2); font-size:13.5px; padding:30px 0; text-align:center;}
+
+/* footer */
+footer{border-top:1px solid var(--border); padding:60px 0 30px;}
+.footer-grid{display:grid; grid-template-columns:1.4fr repeat(3,1fr); gap:40px; margin-bottom:44px;}
+@media (max-width:760px){.footer-grid{grid-template-columns:1fr 1fr;}}
+.footer-grid h5{font-size:13px; color:var(--dim2); font-family:var(--mono); margin-bottom:14px;}
+.footer-grid a{display:block; font-size:14px; color:var(--dim); margin-bottom:9px;}
+.footer-grid a:hover{color:var(--accent);}
+.footer-bottom{display:flex; justify-content:space-between; align-items:center; padding-top:26px; border-top:1px solid var(--border); font-size:13px; color:var(--dim2); flex-wrap:wrap; gap:12px;}
+
+.sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0);}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+      Electronics World
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#explore">Explore</a>
+      <a href="#components">Components</a>
+      <a href="#lab">Virtual Lab</a>
+      <a href="#calculators">Calculators</a>
+      <a href="#academy">Academy</a>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="bookmarkNavBtn" aria-label="My Electronics — saved items">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>
+        <span class="bookmark-count" id="bookmarkCount" style="display:none;">0</span>
+      </button>
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle light and dark theme">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="themeIcon"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="icon-btn hamburger" id="hamburgerBtn" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">A growing knowledge universe for electronics</span>
+      <h1>ELECTRONICS WORLD</h1>
+      <div class="sub">The Digital Universe of Electronics</div>
+      <p class="desc">Discover components, circuits, technologies, projects and engineering concepts — all in one intelligent electronics knowledge platform.</p>
+
+      <div class="search-box">
+        <div class="search-inner">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+          <input type="text" id="heroSearch" placeholder="Search electronics, components, circuits, projects..." aria-label="Search Electronics World">
+          <button id="heroSearchBtn">EXPLORE</button>
+        </div>
+        <div id="search-results-panel" role="region" aria-live="polite">
+          <div class="sr-tabs" id="srTabs"></div>
+          <div class="sr-body" id="srBody"></div>
+        </div>
+      </div>
+      <div class="suggest-row">
+        <span>Try:</span>
+        <button class="chip suggest-chip" data-q="Resistor">Resistor</button>
+        <button class="chip suggest-chip" data-q="Transistor">Transistor</button>
+        <button class="chip suggest-chip" data-q="Arduino">Arduino</button>
+        <button class="chip suggest-chip" data-q="ESP32">ESP32</button>
+        <button class="chip suggest-chip" data-q="Op-Amp">Op-Amp</button>
+        <button class="chip suggest-chip" data-q="MOSFET">MOSFET</button>
+        <button class="chip suggest-chip" data-q="Power Supply">Power Supply</button>
+      </div>
+    </div>
+
+    <div class="hero-visual float" aria-hidden="true">
+      <svg class="pcb-svg" viewBox="0 0 400 400">
+        <rect x="20" y="20" width="360" height="360" rx="14" fill="none" stroke="var(--border)" stroke-width="1.5"/>
+        <path class="trace" d="M50 90 H180 V150 H320"/>
+        <path class="trace-live" d="M50 90 H180 V150 H320"/>
+        <path class="trace" d="M60 260 H150 V330 H340 V220 H260"/>
+        <path class="trace-live" d="M60 260 H150 V330 H340 V220 H260" style="animation-delay:-1.2s"/>
+        <path class="trace" d="M330 70 V190 H210 V260"/>
+        <path class="trace-live" d="M330 70 V190 H210 V260" style="animation-delay:-2.1s"/>
+        <!-- resistor -->
+        <g transform="translate(150,140)"><rect x="-24" y="-9" width="48" height="18" rx="3" fill="var(--panel2)" stroke="var(--border-strong)"/><path d="M-24 0h6l4-8 8 16 8-16 4 8h6" fill="none" stroke="var(--accent)" stroke-width="1.5" transform="translate(0,0) scale(0.7)"/></g>
+        <!-- capacitor -->
+        <g transform="translate(260,220)"><line x1="-6" y1="-14" x2="-6" y2="14" stroke="var(--dim)" stroke-width="3"/><line x1="6" y1="-14" x2="6" y2="14" stroke="var(--dim)" stroke-width="3"/></g>
+        <!-- IC chip -->
+        <rect x="150" y="290" width="70" height="42" rx="4" fill="var(--panel2)" stroke="var(--border-strong)"/>
+        <circle cx="163" cy="290" r="2.5" fill="var(--dim2)"/>
+        <!-- LED -->
+        <circle class="node-glow" cx="330" cy="70" r="9"/>
+        <circle cx="330" cy="70" r="14" fill="none" stroke="var(--accent)" stroke-width="1" opacity="0.4"/>
+        <!-- nodes -->
+        <circle class="node" cx="50" cy="90" r="5"/>
+        <circle class="node" cx="180" cy="150" r="5"/>
+        <circle class="node" cx="60" cy="260" r="5"/>
+        <circle class="node" cx="340" cy="220" r="5"/>
+        <circle class="node" cx="210" cy="260" r="5"/>
+        <!-- particles -->
+        <circle r="2.5" fill="var(--accent)"><animateMotion dur="3.2s" repeatCount="indefinite" path="M50 90 H180 V150 H320"/></circle>
+        <circle r="2.5" fill="var(--amber)"><animateMotion dur="4s" repeatCount="indefinite" path="M60 260 H150 V330 H340 V220 H260"/></circle>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- ELECTRONICS UNIVERSE -->
+<section class="section" id="explore">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Knowledge graph</span>
+      <h2>Electronics Universe</h2>
+      <p>Every discipline in electronics connects to the next. Select a domain to see how it links to the concepts around it.</p>
+    </div>
+    <div class="universe-wrap">
+      <svg class="universe-svg" viewBox="0 0 560 420" id="universeSvg" role="img" aria-label="Interactive map of electronics domains">
+      </svg>
+      <div class="u-detail" id="universeDetail">
+        <h3>Electronics</h3>
+        <p>The root discipline — the study and application of controlling the flow of electrons through components, circuits and systems. Select any node on the graph to explore how it branches.</p>
+        <div class="tags"><span class="chip">Analog</span><span class="chip">Digital</span><span class="chip">Power</span><span class="chip">Embedded</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- COMPONENT EXPLORER -->
+<section class="section" id="components">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Component library</span>
+      <h2>Component Explorer</h2>
+      <p>Browse passive, semiconductor, integrated, electromechanical, sensor and development-board components. Open any card for a full engineering breakdown.</p>
+    </div>
+    <div class="cat-tabs" id="compCatTabs"></div>
+    <div class="grid grid-4" id="compGrid"></div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- 3D COMPONENT LAB (CSS/SVG fallback, rotate & inspect) -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Inspect in 3D</span>
+      <h2>3D Component Lab</h2>
+      <p>A lightweight interactive viewer. Drag to rotate, and select a part to read its spec sheet.</p>
+    </div>
+    <div class="tool-panel card" style="display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:center;">
+      <div id="labStage" style="perspective:700px; display:flex; align-items:center; justify-content:center; height:220px; cursor:grab;">
+        <div id="labObject" style="width:120px; height:60px; background:linear-gradient(145deg,var(--panel2),var(--panel3)); border:1px solid var(--border-strong); border-radius:6px; transform-style:preserve-3d; transition:transform .05s linear;"></div>
+      </div>
+      <div>
+        <h4 id="labObjName" style="font-family:var(--disp); font-size:19px; margin-bottom:8px;">Resistor</h4>
+        <p id="labObjDesc" style="color:var(--dim); font-size:14px; margin-bottom:16px;">Drag the object to rotate it and inspect it from different angles.</p>
+        <div class="cat-tabs" id="labPartTabs"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- VIRTUAL LAB -->
+<section class="section" id="lab">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Learn by adjusting</span>
+      <h2>Virtual Electronics Lab</h2>
+      <p>Move the sliders — every simulation below recalculates live using real circuit equations.</p>
+    </div>
+    <div class="lab-tools">
+
+      <div class="tool-panel card">
+        <h4>Ohm's Law</h4>
+        <div class="tool-desc mono">V = I × R</div>
+        <div class="slider-row"><label>Voltage <span class="readout mono" id="ohmVVal">5.0 V</span></label><input type="range" id="ohmV" min="0" max="24" step="0.1" value="5"></div>
+        <div class="slider-row"><label>Resistance <span class="readout mono" id="ohmRVal">220 Ω</span></label><input type="range" id="ohmR" min="1" max="10000" step="1" value="220"></div>
+        <div class="result-line"><span class="rl-label">Current (I = V/R)</span><span class="rl-val" id="ohmIOut">22.7 mA</span></div>
+      </div>
+
+      <div class="tool-panel card">
+        <h4>LED Circuit</h4>
+        <div class="tool-desc mono">Battery → Resistor → LED → Ground</div>
+        <div class="slider-row"><label>Voltage <span class="readout mono" id="ledVVal">9.0 V</span></label><input type="range" id="ledV" min="1" max="24" step="0.1" value="9"></div>
+        <div class="slider-row"><label>Resistance <span class="readout mono" id="ledRVal">330 Ω</span></label><input type="range" id="ledR" min="10" max="5000" step="10" value="330"></div>
+        <div class="led-view"><div class="led-bulb off" id="ledBulb"></div></div>
+        <div class="led-status" id="ledStatus">Current: 0 mA — OFF</div>
+      </div>
+
+      <div class="tool-panel card">
+        <h4>Voltage Divider</h4>
+        <div class="tool-desc mono">Vout = Vin × R2 / (R1 + R2)</div>
+        <div class="slider-row"><label>Vin <span class="readout mono" id="vdVinVal">12.0 V</span></label><input type="range" id="vdVin" min="0" max="24" step="0.1" value="12"></div>
+        <div class="slider-row"><label>R1 <span class="readout mono" id="vdR1Val">1000 Ω</span></label><input type="range" id="vdR1" min="1" max="10000" step="1" value="1000"></div>
+        <div class="slider-row"><label>R2 <span class="readout mono" id="vdR2Val">1000 Ω</span></label><input type="range" id="vdR2" min="1" max="10000" step="1" value="1000"></div>
+        <div class="result-line"><span class="rl-label">Vout</span><span class="rl-val" id="vdOut">6.00 V</span></div>
+      </div>
+
+      <div class="tool-panel card">
+        <h4>RC Circuit</h4>
+        <div class="tool-desc mono">τ = R × C</div>
+        <div class="slider-row"><label>Resistance <span class="readout mono" id="rcRVal">10 kΩ</span></label><input type="range" id="rcR" min="1" max="100000" step="1" value="10000"></div>
+        <div class="slider-row"><label>Capacitance <span class="readout mono" id="rcCVal">100 µF</span></label><input type="range" id="rcC" min="1" max="1000" step="1" value="100"></div>
+        <div class="result-line"><span class="rl-label">Time constant (τ)</span><span class="rl-val" id="rcOut">1.00 s</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- CALCULATORS -->
+<section class="section" id="calculators">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Engineering calculators</span>
+      <h2>Circuit Calculators</h2>
+      <p>Ten calculators covering the equations you reach for most often. Inputs are validated — you'll never see NaN or Infinity.</p>
+    </div>
+    <div class="calc-tabs" id="calcTabs"></div>
+    <div id="calcPanels"></div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- RESISTOR COLOR CODE -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Resistor color code</span>
+      <h2>Color Code Tool</h2>
+      <p>Select bands to calculate resistance, or switch to reverse mode and enter a resistance to generate the bands.</p>
+    </div>
+    <div class="card">
+      <div class="mode-toggle">
+        <button class="chip active" data-bandmode="forward">Bands → Resistance</button>
+        <button class="chip" data-bandmode="reverse">Resistance → Bands</button>
+        <span style="flex:1"></span>
+        <button class="chip active" data-bandcount="4">4-band</button>
+        <button class="chip" data-bandcount="5">5-band</button>
+        <button class="chip" data-bandcount="6">6-band</button>
+      </div>
+      <div class="resistor-tool">
+        <div class="resistor-visual">
+          <svg viewBox="0 0 260 70" width="260" id="resistorSvg">
+            <line x1="0" y1="35" x2="40" y2="35" stroke="var(--dim2)" stroke-width="3"/>
+            <line x1="220" y1="35" x2="260" y2="35" stroke="var(--dim2)" stroke-width="3"/>
+            <rect x="40" y="12" width="180" height="46" rx="10" fill="#d8c19a"/>
+            <g id="resistorBands"></g>
+          </svg>
+        </div>
+        <div>
+          <div id="forwardControls" class="band-selects"></div>
+          <div id="reverseControls" style="display:none;">
+            <div class="field-row"><label>Enter resistance (Ω)</label><input type="number" id="reverseOhms" placeholder="e.g. 4700"></div>
+          </div>
+          <div class="calc-output">
+            <div class="co-label">Resistance</div>
+            <div class="co-big" id="resistorValueOut">— Ω</div>
+            <div class="co-note" id="resistorToleranceOut">Tolerance: —</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- SYMBOL LIBRARY -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Schematic reference</span>
+      <h2>Symbol Library</h2>
+      <p>The circuit symbols you'll see across every diagram on this site. Select one for its name and purpose.</p>
+    </div>
+    <div class="grid grid-4" id="symbolGrid"></div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- ACADEMY -->
+<section class="section" id="academy">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Electronics Academy</span>
+      <h2>Learning Center</h2>
+      <p>A structured path from first principles to advanced design, organized by level.</p>
+    </div>
+    <div class="academy-cols" id="academyCols"></div>
+    <div class="progress-card card">
+      <div class="pc-top"><span>Electronics Fundamentals</span><span class="mono">80%</span></div>
+      <div class="bar"><div class="bar-fill" style="width:80%"></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- PROJECTS -->
+<section class="section" id="projects">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Project Hub</span>
+      <h2>Build Something</h2>
+      <p>Hands-on projects with real component lists, cost estimates and the skills you'll practice.</p>
+    </div>
+    <div class="filter-row" id="projectFilters"></div>
+    <div class="grid grid-3" id="projectGrid"></div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- COMPARISON -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Side by side</span>
+      <h2>Component Comparison</h2>
+      <p>Choose any two components to compare how they behave, where they're used, and what trade-offs they carry.</p>
+    </div>
+    <div class="card">
+      <div class="compare-heads">
+        <select id="compareA" class="field-row" style="padding:10px 12px; background:var(--panel2); border:1px solid var(--border); border-radius:var(--r-sm); color:var(--text);"></select>
+        <div class="vs-badge">VS</div>
+        <select id="compareB" class="field-row" style="padding:10px 12px; background:var(--panel2); border:1px solid var(--border); border-radius:var(--r-sm); color:var(--text);"></select>
+      </div>
+      <table class="compare-table" id="compareTable"></table>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- DISCOVERIES -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Curated, not live — a future API can plug in here</span>
+      <h2>Tech Discoveries</h2>
+      <p>A hand-picked shelf of ongoing shifts across the electronics field.</p>
+    </div>
+    <div class="grid grid-3" id="discoveryGrid"></div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- ELECTRO AI -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Electro AI · frontend demo, no live model connected</span>
+      <h2>Ask Electro AI</h2>
+      <p>A local, rule-based assistant for now — structured so a real API can be wired in later without changing the interface.</p>
+    </div>
+    <div class="ai-panel">
+      <div class="ai-head"><span class="ai-dot"></span><strong style="font-family:var(--disp); font-size:14.5px;">Electro AI</strong><span style="color:var(--dim2); font-size:12.5px; margin-left:auto;">local logic</span></div>
+      <div class="ai-body" id="aiBody">
+        <div class="ai-msg bot">Ask me about a component, a calculation, or a common circuit problem — try one of the prompts below.</div>
+      </div>
+      <div class="ai-suggest" id="aiSuggest"></div>
+      <div class="ai-input-row">
+        <input type="text" id="aiInput" placeholder="e.g. What is a transistor?" aria-label="Ask Electro AI">
+        <button class="btn btn-primary" id="aiSend">Ask</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="wrap about-grid">
+    <div>
+      <div class="avatar-ph">YOUR_PHOTO_HERE</div>
+      <h3 style="font-family:var(--disp); font-size:22px;">AFZAL ALI KHAN</h3>
+      <p style="color:var(--dim); font-size:14px; margin-top:4px;">Electronics Enthusiast • Developer • Builder • Learner</p>
+      <div class="social-row">
+        <a class="chip" href="#" aria-label="Instagram placeholder">Instagram</a>
+        <a class="chip" href="#" aria-label="GitHub placeholder">GitHub</a>
+        <a class="chip" href="#" aria-label="LinkedIn placeholder">LinkedIn</a>
+        <a class="chip" href="#" aria-label="YouTube placeholder">YouTube</a>
+        <a class="chip" href="mailto:your@email.here">Email</a>
+      </div>
+    </div>
+    <div>
+      <span class="kicker" style="display:block; margin-bottom:8px;">About the creator</span>
+      <h2 style="font-family:var(--disp); font-size:30px; margin-bottom:14px;">Built with curiosity by AFZAL</h2>
+      <p style="color:var(--dim); font-size:15px; max-width:60ch;">Passionate about electronics, technology, programming and building innovative projects. Electronics World started as a way to keep every component datasheet, formula and project idea in one place — and grew into a small platform for anyone doing the same.</p>
+      <div class="skill-bars">
+        <div class="skill-bar-row"><div class="sbr-top"><span>Electronics</span><span class="mono">90%</span></div><div class="bar"><div class="bar-fill" style="width:90%"></div></div></div>
+        <div class="skill-bar-row"><div class="sbr-top"><span>Embedded Systems</span><span class="mono">80%</span></div><div class="bar"><div class="bar-fill" style="width:80%"></div></div></div>
+        <div class="skill-bar-row"><div class="sbr-top"><span>IoT</span><span class="mono">75%</span></div><div class="bar"><div class="bar-fill" style="width:75%"></div></div></div>
+        <div class="skill-bar-row"><div class="sbr-top"><span>Arduino</span><span class="mono">85%</span></div><div class="bar"><div class="bar-fill" style="width:85%"></div></div></div>
+        <div class="skill-bar-row"><div class="sbr-top"><span>Web Development (MERN)</span><span class="mono">70%</span></div><div class="bar"><div class="bar-fill" style="width:70%"></div></div></div>
+        <div class="skill-bar-row"><div class="sbr-top"><span>Java</span><span class="mono">65%</span></div><div class="bar"><div class="bar-fill" style="width:65%"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="divider"></div></div>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="wrap" style="max-width:640px;">
+    <div class="section-head">
+      <span class="kicker">Get in touch</span>
+      <h2>Contact</h2>
+      <p>This form is frontend-only for now — it validates your input but doesn't send anything yet.</p>
+    </div>
+    <form id="contactForm" novalidate>
+      <div class="contact-grid">
+        <div class="field-row"><label for="cName">Name</label><input type="text" id="cName" required></div>
+        <div class="field-row"><label for="cEmail">Email</label><input type="email" id="cEmail" required></div>
+      </div>
+      <div class="field-row"><label for="cSubject">Subject</label><input type="text" id="cSubject" required></div>
+      <div class="field-row"><label for="cMessage">Message</label><textarea id="cMessage" rows="5" required style="width:100%; padding:10px 12px; background:var(--panel2); border:1px solid var(--border); border-radius:var(--r-sm); color:var(--text); font-size:14.5px;"></textarea></div>
+      <button type="submit" class="btn btn-primary">Send Message</button>
+      <div class="form-status" id="formStatus"></div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a href="#top" class="logo" style="margin-bottom:12px; display:flex;">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>
+          Electronics World
+        </a>
+        <p style="color:var(--dim); font-size:14px; max-width:32ch;">An interactive universe for electronics enthusiasts, students, engineers and makers.</p>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <a href="#components">Components</a>
+        <a href="#projects">Projects</a>
+        <a href="#academy">Academy</a>
+        <a href="#lab">Virtual Lab</a>
+      </div>
+      <div>
+        <h5>Platform</h5>
+        <a href="#calculators">Calculators</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div>
+        <h5>Connect</h5>
+        <a href="#">Instagram</a>
+        <a href="#">GitHub</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">YouTube</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>Created by <strong>AFZAL</strong></span>
+      <span>© 2026 Electronics World. All rights reserved.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="modal-close" id="modalClose" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<!-- MY ELECTRONICS DRAWER -->
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<div class="drawer" id="drawer">
+  <h3>My Electronics</h3>
+  <div id="drawerBody"></div>
+</div>
+
+<script>
+/* ============================= DATA LAYER ============================= */
+
+const COMPONENTS = [
+{ id:"resistor", name:"Resistor", category:"Passive", unit:"Ohm (Ω)", symbol:"R",
+  description:"A passive component that limits current flow and divides voltage by opposing the flow of electrons.",
+  values:"1Ω – 10MΩ (E12/E24 series)", applications:"Current limiting, voltage division, pull-up/pull-down, LED protection",
+  types:"Carbon film, metal film, wirewound, SMD, variable (potentiometer)",
+  beginner:"Think of it like a narrow pipe slowing down water flow — the resistor slows down electron flow.",
+  engineering:"Ohmic device following V=IR across a wide operating range; power rating (W) sets the safe dissipation limit.",
+  related:["Capacitor","Potentiometer","LED"]},
+{ id:"capacitor", name:"Capacitor", category:"Passive", unit:"Farad (F)", symbol:"C",
+  description:"A passive component that stores electrical energy in an electric field between two plates.",
+  values:"1pF – 10,000µF+", applications:"Filtering, decoupling, timing (RC circuits), energy storage, smoothing",
+  types:"Ceramic, electrolytic, tantalum, film, supercapacitor",
+  beginner:"Like a small rechargeable water tank — it fills up and empties to smooth out sudden changes.",
+  engineering:"Impedance falls with frequency (Xc = 1/2πfC); ESR and voltage rating matter for high-current designs.",
+  related:["Resistor","Inductor","RC Circuit"]},
+{ id:"inductor", name:"Inductor", category:"Passive", unit:"Henry (H)", symbol:"L",
+  description:"A passive component that stores energy in a magnetic field when current flows through its coil.",
+  values:"1µH – 1H", applications:"Filters, energy storage in switching supplies, chokes, RF tuning",
+  types:"Air-core, iron-core, ferrite-core, toroidal",
+  beginner:"It resists sudden changes in current, like inertia does for moving objects.",
+  engineering:"Impedance rises with frequency (XL = 2πfL); core saturation limits peak current handling.",
+  related:["Capacitor","Transformer","RC Circuit"]},
+{ id:"transformer", name:"Transformer", category:"Passive", unit:"Turns ratio", symbol:"T",
+  description:"Two coupled coils that transfer AC energy between circuits while stepping voltage up or down.",
+  values:"Ratios from 1:1 to 1:100+", applications:"Power supplies, voltage conversion, isolation, impedance matching",
+  types:"Step-up, step-down, isolation, auto-transformer",
+  beginner:"It trades voltage for current (or back) using two coils that share a magnetic field, with no direct wire connection.",
+  engineering:"Vs/Vp = Ns/Np; core losses (hysteresis, eddy current) set efficiency at a given frequency.",
+  related:["Inductor","Power Supply","Rectifier"]},
+{ id:"diode", name:"Diode", category:"Semiconductor", unit:"Volt (forward drop)", symbol:"D",
+  description:"A semiconductor that allows current to flow in one direction only.",
+  values:"Forward drop ~0.3–0.7V (Si/Ge)", applications:"Rectification, protection, signal demodulation, voltage clamping",
+  types:"Standard (silicon), Schottky, Zener, LED, photodiode",
+  beginner:"Acts like a one-way valve for electricity.",
+  engineering:"Governed by the Shockley diode equation; reverse breakdown and recovery time matter in switching applications.",
+  related:["LED","Zener Diode","Bridge Rectifier"]},
+{ id:"led", name:"LED", category:"Semiconductor", unit:"Volt / mA", symbol:"LED",
+  description:"A diode that emits light when current passes through it in the forward direction.",
+  values:"Forward voltage ~1.8–3.3V, typical current 10–20mA", applications:"Indicators, displays, lighting, optocouplers",
+  types:"Standard, high-brightness, RGB, infrared, addressable (WS2812)",
+  beginner:"A diode that glows — always needs a series resistor so it doesn't draw too much current.",
+  engineering:"Requires current limiting since forward voltage is nearly constant; brightness scales roughly with forward current.",
+  related:["Resistor","Diode","LED Circuit"]},
+{ id:"zener", name:"Zener Diode", category:"Semiconductor", unit:"Volt (Vz)", symbol:"DZ",
+  description:"A diode designed to operate in reverse breakdown at a precise, stable voltage.",
+  values:"Vz from 2.4V to 200V", applications:"Voltage regulation, reference voltages, overvoltage protection",
+  types:"Standard zener, avalanche zener",
+  beginner:"Deliberately 'leaks' at a known voltage to hold a steady voltage reference.",
+  engineering:"Requires a series resistor to limit current in the breakdown region; temperature coefficient varies with Vz.",
+  related:["Diode","Voltage Divider","Power Supply"]},
+{ id:"bjt", name:"BJT", category:"Semiconductor", unit:"hFE (gain)", symbol:"Q",
+  description:"A current-controlled transistor used for amplification and switching (NPN or PNP).",
+  values:"hFE typically 50–800", applications:"Amplifiers, switches, oscillators, voltage regulators",
+  types:"NPN, PNP, Darlington pair",
+  beginner:"A small current at the base controls a much larger current between collector and emitter.",
+  engineering:"Operates in cutoff, active, or saturation regions; Ic ≈ hFE × Ib in the active region.",
+  related:["MOSFET","Transistor Switch","Amplifier"]},
+{ id:"mosfet", name:"MOSFET", category:"Semiconductor", unit:"Vgs(th)", symbol:"Q",
+  description:"A voltage-controlled transistor that switches or amplifies using an insulated gate.",
+  values:"Vgs(th) typically 1–4V (logic-level)", applications:"Power switching, motor drivers, DC-DC converters, digital logic",
+  types:"N-channel, P-channel, enhancement, depletion",
+  beginner:"A voltage on the gate — not a current — turns the switch on, so it draws almost no control current.",
+  engineering:"Extremely high input impedance; Rds(on) and gate charge determine switching losses at high frequency.",
+  related:["BJT","IGBT","Motor Driver"]},
+{ id:"jfet", name:"JFET", category:"Semiconductor", unit:"Vp (pinch-off)", symbol:"Q",
+  description:"A voltage-controlled transistor that conducts through a channel narrowed by gate voltage.",
+  values:"Pinch-off voltage typically -1 to -10V", applications:"Low-noise amplifiers, analog switches, buffers",
+  types:"N-channel, P-channel",
+  beginner:"The gate voltage squeezes a conducting channel to control current flow.",
+  engineering:"Normally-on device; drain current decreases as gate-source voltage approaches pinch-off.",
+  related:["MOSFET","BJT","Amplifier"]},
+{ id:"igbt", name:"IGBT", category:"Semiconductor", unit:"Vce(sat)", symbol:"Q",
+  description:"A hybrid device combining MOSFET gate control with BJT-like current handling for high power.",
+  values:"Blocking voltages up to several kV", applications:"Motor drives, inverters, induction heating, EV powertrains",
+  types:"Punch-through, non-punch-through, trench-gate",
+  beginner:"A MOSFET-controlled switch built to handle much larger power than a regular MOSFET.",
+  engineering:"Combines low on-state loss of a BJT with the high-impedance gate of a MOSFET; switching speed is lower than MOSFETs.",
+  related:["MOSFET","BJT","Power Electronics"]},
+{ id:"555timer", name:"555 Timer", category:"IC", unit:"—", symbol:"IC",
+  description:"A versatile IC used to generate precise time delays or oscillations.",
+  values:"Supply 4.5–16V typical", applications:"Timers, pulse generators, PWM, LED flashers, tone generators",
+  types:"Bipolar (NE555), CMOS (LMC555, low power)",
+  beginner:"A tiny chip that can 'count time' using an external resistor and capacitor.",
+  engineering:"Astable and monostable modes set by RC time constants; output can source/sink up to ~200mA.",
+  related:["Capacitor","Resistor","RC Circuit"]},
+{ id:"opamp", name:"Op-Amp", category:"IC", unit:"Gain (open-loop, huge)", symbol:"IC",
+  description:"A high-gain differential amplifier IC used as the building block of analog circuits.",
+  values:"Open-loop gain 100,000+", applications:"Amplifiers, filters, comparators, signal conditioning, integrators",
+  types:"General-purpose, precision, low-noise, rail-to-rail",
+  beginner:"Compares two input voltages and amplifies the difference enormously — feedback tames that gain into something useful.",
+  engineering:"Ideal op-amp assumes infinite input impedance and zero output impedance; real devices are limited by slew rate and gain-bandwidth product.",
+  related:["Amplifier","Filter","Comparator"]},
+{ id:"logicic", name:"Logic IC", category:"IC", unit:"—", symbol:"IC",
+  description:"Digital ICs implementing gates such as AND, OR, NOT, NAND, NOR, XOR.",
+  values:"TTL: 5V, CMOS: 1.8–5V typical", applications:"Digital logic, decoding, control circuits, glue logic",
+  types:"74xx TTL family, 40xx CMOS family",
+  beginner:"Chips that make yes/no decisions based on combinations of high and low voltage inputs.",
+  engineering:"Noise margins and propagation delay differ between logic families; mixing families needs level shifting.",
+  related:["Microcontroller","Digital Electronics","Flip-flop"]},
+{ id:"voltreg", name:"Voltage Regulator", category:"IC", unit:"Volt (fixed output)", symbol:"IC",
+  description:"An IC that maintains a constant output voltage despite input or load variation.",
+  values:"Common: 3.3V, 5V, 12V (e.g. 7805, LM317 adjustable)", applications:"Power supplies, battery-powered devices, sensor rails",
+  types:"Linear (dropout), switching (buck/boost)",
+  beginner:"Keeps a steady voltage output even when the battery or input voltage wobbles.",
+  engineering:"Linear regulators dissipate excess as heat (efficiency = Vout/Vin); switching regulators trade complexity for higher efficiency.",
+  related:["Power Supply","Capacitor","Battery"]},
+{ id:"motordriver", name:"Motor Driver", category:"IC", unit:"Amps (max drive current)", symbol:"IC",
+  description:"An IC that amplifies control signals to safely drive motors in both directions.",
+  values:"Typical drive current 0.5A–several A per channel", applications:"Robotics, DC motor control, stepper control",
+  types:"H-bridge (L298N, DRV8833), stepper drivers (A4988)",
+  beginner:"Lets a small microcontroller pin safely control a motor that needs far more current than the pin can supply.",
+  engineering:"H-bridge topology enables forward/reverse/brake; PWM on the enable pin gives speed control.",
+  related:["MOSFET","BJT","Motor"]},
+{ id:"relay", name:"Relay", category:"Electromechanical", unit:"Volt (coil) / Amp (contact)", symbol:"K",
+  description:"An electromechanical switch that uses a coil to mechanically open or close contacts.",
+  values:"Coil 5–24V, contacts up to 10A+", applications:"Switching high-power loads from low-power control signals, isolation",
+  types:"Electromechanical, solid-state (SSR), reed relay",
+  beginner:"An electromagnet that physically flips a switch — lets a small signal control a big load.",
+  engineering:"Coil requires a flyback diode to suppress inductive kickback; contact rating limits switched load.",
+  related:["MOSFET","Motor","Switch"]},
+{ id:"switch", name:"Switch", category:"Electromechanical", unit:"Amp / Volt rating", symbol:"S",
+  description:"A manual or mechanical device that opens or closes a circuit path.",
+  values:"Rated by max voltage/current", applications:"User input, power on/off, mode selection",
+  types:"SPST, SPDT, DPDT, tactile, toggle, rotary",
+  beginner:"A physical gate for current — closed lets it flow, open stops it.",
+  engineering:"Contact bounce requires debouncing in digital designs; rating must exceed inrush current of the load.",
+  related:["Relay","Digital Electronics"]},
+{ id:"motor", name:"Motor", category:"Electromechanical", unit:"RPM / Volt / Amp", symbol:"M",
+  description:"A device that converts electrical energy into mechanical rotation.",
+  values:"Varies widely: 1.5V hobby motors to 400V industrial", applications:"Robotics, fans, actuators, drivetrains",
+  types:"DC brushed, DC brushless (BLDC), stepper, servo",
+  beginner:"Electricity in, spinning motion out — the reverse of a generator.",
+  engineering:"Back-EMF opposes supply voltage as speed increases; stall current is much higher than running current.",
+  related:["Motor Driver","Relay","MOSFET"]},
+{ id:"solenoid", name:"Solenoid", category:"Electromechanical", unit:"Volt / Amp", symbol:"SOL",
+  description:"An electromagnetic coil that produces a linear pushing or pulling motion.",
+  values:"Typical 5–24V coils", applications:"Locks, valves, linear actuators, pinball/robotics push mechanisms",
+  types:"Push-type, pull-type, latching",
+  beginner:"An electromagnet that yanks a metal rod in a straight line instead of spinning it.",
+  engineering:"Like a relay coil, needs a flyback diode; duty-cycle limited by coil heating on continuous designs.",
+  related:["Relay","Motor"]},
+{ id:"ldr", name:"LDR", category:"Sensor", unit:"Ohm (varies with light)", symbol:"LDR",
+  description:"A light-dependent resistor whose resistance drops as light intensity increases.",
+  values:"Dark: 1MΩ+, bright light: <1kΩ", applications:"Light-sensing night lamps, light meters, alarm systems",
+  types:"Cadmium sulfide (CdS) photoresistor",
+  beginner:"The brighter the light, the less it resists current.",
+  engineering:"Highly nonlinear response and slow reaction time compared to photodiodes; typically used in a voltage divider.",
+  related:["Voltage Divider","Resistor"]},
+{ id:"ultrasonic", name:"Ultrasonic Sensor", category:"Sensor", unit:"cm (distance)", symbol:"US",
+  description:"Measures distance by timing an ultrasonic pulse's echo (e.g. HC-SR04).",
+  values:"Range ~2cm–400cm", applications:"Obstacle avoidance, parking sensors, liquid level sensing",
+  types:"Single transducer, dual transducer (trigger/echo)",
+  beginner:"Sends an inaudible 'ping' and measures how long the echo takes to return.",
+  engineering:"Distance = (speed of sound × echo time)/2; accuracy affected by temperature and surface angle.",
+  related:["Microcontroller","Robotics"]},
+{ id:"ir", name:"IR Sensor", category:"Sensor", unit:"—", symbol:"IR",
+  description:"Detects infrared light for proximity sensing, line following, or remote control reception.",
+  values:"Typical range a few cm to a few meters", applications:"Line-following robots, remote controls, proximity detection",
+  types:"Reflective (emitter+receiver pair), IR receiver module",
+  beginner:"Sees infrared light that's invisible to human eyes to detect nearby objects or signals.",
+  engineering:"Reflective sensors are affected by ambient IR and surface reflectivity; often paired with a comparator for a clean digital output.",
+  related:["LED","Robotics"]},
+{ id:"tempsensor", name:"Temperature Sensor", category:"Sensor", unit:"°C", symbol:"T°",
+  description:"Converts temperature into an electrical signal (analog voltage or digital data).",
+  values:"Typical range -55°C to 150°C", applications:"Climate monitoring, thermal protection, weather stations",
+  types:"Analog (LM35, thermistor), digital (DS18B20, DHT22)",
+  beginner:"Turns 'how hot or cold' into a number your circuit can read.",
+  engineering:"Thermistors are nonlinear and need a lookup table or Steinhart-Hart equation; digital sensors use a bus protocol like 1-Wire or I2C.",
+  related:["Microcontroller","IoT Weather Station"]},
+{ id:"hall", name:"Hall Effect Sensor", category:"Sensor", unit:"Gauss / mT", symbol:"H",
+  description:"Detects magnetic fields and outputs a proportional voltage or digital switch signal.",
+  values:"Sensitivity varies by device", applications:"Speed sensing, position sensing, current sensing, brushless motor commutation",
+  types:"Linear (analog output), switch (digital output), latch",
+  beginner:"Senses nearby magnets without any physical contact.",
+  engineering:"Output voltage is proportional to magnetic flux density perpendicular to the sensor; used for contactless current sensing via a nearby conductor.",
+  related:["Motor","BLDC"]},
+{ id:"pir", name:"PIR Sensor", category:"Sensor", unit:"—", symbol:"PIR",
+  description:"Detects motion by sensing changes in infrared radiation from moving objects (like people).",
+  values:"Detection range typically 3–7m", applications:"Motion-activated lighting, security systems, occupancy sensing",
+  types:"Standard PIR module with adjustable sensitivity/delay",
+  beginner:"Notices when a warm body moves across its field of view.",
+  engineering:"Uses a pyroelectric sensor behind a Fresnel lens; output is a simple digital HIGH/LOW motion flag.",
+  related:["Relay","Home Automation"]},
+{ id:"arduino", name:"Arduino", category:"Dev Board", unit:"—", symbol:"UNO",
+  description:"An open-source microcontroller board and ecosystem widely used for prototyping.",
+  values:"Uno: ATmega328P, 5V logic, 14 digital / 6 analog pins", applications:"Prototyping, robotics, automation, education",
+  types:"Uno, Nano, Mega, Leonardo",
+  beginner:"A small computer for controlling electronics — you write code, it runs on the board.",
+  engineering:"8-bit AVR core running at 16MHz typical; limited RAM/flash compared to 32-bit boards like ESP32.",
+  related:["ESP32","Microcontroller","IoT"]},
+{ id:"esp32", name:"ESP32", category:"Dev Board", unit:"—", symbol:"WiFi",
+  description:"A low-cost microcontroller with built-in Wi-Fi and Bluetooth, popular for IoT.",
+  values:"Dual-core up to 240MHz, 3.3V logic", applications:"IoT devices, web servers, home automation, wireless sensors",
+  types:"ESP32-WROOM, ESP32-S3, ESP32-C3 (RISC-V)",
+  beginner:"An Arduino-like board that can also connect to Wi-Fi and Bluetooth on its own.",
+  engineering:"Dual-core Xtensa LX6 with hardware crypto acceleration; deep-sleep modes enable battery-powered IoT designs.",
+  related:["Arduino","IoT","ESP32 Web Server"]},
+{ id:"raspberrypi", name:"Raspberry Pi", category:"Dev Board", unit:"—", symbol:"Pi",
+  description:"A full single-board computer capable of running a complete operating system.",
+  values:"Quad-core ARM, up to 8GB RAM (Pi 4/5)", applications:"Home servers, computer vision, robotics brains, media centers",
+  types:"Pi 5, Pi 4, Pi Zero 2 W, Pi Pico (microcontroller variant)",
+  beginner:"A credit-card-sized computer that runs Linux and can control hardware through its GPIO pins.",
+  engineering:"General-purpose OS overhead means it's not truly real-time — pair with a microcontroller for hard real-time tasks.",
+  related:["ESP32","Arduino","IoT"]},
+{ id:"stm32", name:"STM32", category:"Dev Board", unit:"—", symbol:"ARM",
+  description:"A family of 32-bit ARM Cortex-M microcontrollers used in professional embedded designs.",
+  values:"Clock speeds up to 480MHz depending on series", applications:"Industrial control, motor control, medical devices, automotive",
+  types:"F-series (mainstream), H-series (high performance), L-series (low power)",
+  beginner:"A more powerful, professional-grade cousin of the Arduino's microcontroller.",
+  engineering:"Rich peripheral set (DMA, multiple timers, CAN, USB) makes it a common choice for production embedded systems.",
+  related:["Arduino","Embedded Systems","Motor Driver"]},
+];
+
+const CATEGORIES = ["All","Passive","Semiconductor","IC","Electromechanical","Sensor","Dev Board"];
+
+const CALCULATORS = [
+ { id:"ohms", name:"Ohm's Law", fields:[{k:"v",l:"Voltage (V)"},{k:"i",l:"Current (A)"},{k:"r",l:"Resistance (Ω)"}], note:"Fill any two fields — leave the third blank to solve for it.", solve:(f)=>{
+    let {v,i,r}=f;
+    if(v!=null && i!=null) return {label:"Resistance",val:(v/i).toFixed(3)+" Ω"};
+    if(v!=null && r!=null) return {label:"Current",val:(v/r*1000).toFixed(3)+" mA"};
+    if(i!=null && r!=null) return {label:"Voltage",val:(i*r).toFixed(3)+" V"};
+    return null;
+ }},
+ { id:"power", name:"Power", fields:[{k:"v",l:"Voltage (V)"},{k:"i",l:"Current (A)"}], note:"P = V × I", solve:(f)=>{
+    if(f.v!=null && f.i!=null) return {label:"Power",val:(f.v*f.i).toFixed(3)+" W"};
+    return null;
+ }},
+ { id:"series", name:"Resistors — Series", fields:[{k:"r1",l:"R1 (Ω)"},{k:"r2",l:"R2 (Ω)"}], note:"Rtotal = R1 + R2", solve:(f)=>{
+    if(f.r1!=null && f.r2!=null) return {label:"Total Resistance",val:(f.r1+f.r2).toFixed(2)+" Ω"};
+    return null;
+ }},
+ { id:"parallel", name:"Resistors — Parallel", fields:[{k:"r1",l:"R1 (Ω)"},{k:"r2",l:"R2 (Ω)"}], note:"Rtotal = (R1×R2)/(R1+R2)", solve:(f)=>{
+    if(f.r1!=null && f.r2!=null && (f.r1+f.r2)!==0) return {label:"Total Resistance",val:((f.r1*f.r2)/(f.r1+f.r2)).toFixed(2)+" Ω"};
+    return null;
+ }},
+ { id:"ledres", name:"LED Resistor", fields:[{k:"vs",l:"Supply Voltage (V)"},{k:"vf",l:"LED Forward Voltage (V)"},{k:"i",l:"Desired Current (mA)"}], note:"R = (Vs − Vf) / I", solve:(f)=>{
+    if(f.vs!=null && f.vf!=null && f.i!=null && f.i!==0){
+      const r=(f.vs-f.vf)/(f.i/1000);
+      if(r<=0) return {label:"Result",val:"Invalid — supply must exceed forward voltage"};
+      return {label:"Series Resistor",val:r.toFixed(1)+" Ω"};
+    } return null;
+ }},
+ { id:"vdiv", name:"Voltage Divider", fields:[{k:"vin",l:"Vin (V)"},{k:"r1",l:"R1 (Ω)"},{k:"r2",l:"R2 (Ω)"}], note:"Vout = Vin × R2/(R1+R2)", solve:(f)=>{
+    if(f.vin!=null && f.r1!=null && f.r2!=null && (f.r1+f.r2)!==0) return {label:"Vout",val:(f.vin*f.r2/(f.r1+f.r2)).toFixed(3)+" V"};
+    return null;
+ }},
+ { id:"capenergy", name:"Capacitor Energy", fields:[{k:"c",l:"Capacitance (µF)"},{k:"v",l:"Voltage (V)"}], note:"E = ½CV²", solve:(f)=>{
+    if(f.c!=null && f.v!=null) return {label:"Energy Stored",val:(0.5*(f.c/1e6)*f.v*f.v*1000).toFixed(4)+" mJ"};
+    return null;
+ }},
+ { id:"rctime", name:"RC Time Constant", fields:[{k:"r",l:"Resistance (Ω)"},{k:"c",l:"Capacitance (µF)"}], note:"τ = R × C", solve:(f)=>{
+    if(f.r!=null && f.c!=null) return {label:"Time Constant (τ)",val:(f.r*(f.c/1e6)).toFixed(5)+" s"};
+    return null;
+ }},
+ { id:"freq", name:"Frequency ↔ Period", fields:[{k:"t",l:"Period (ms)"}], note:"f = 1 / T", solve:(f)=>{
+    if(f.t!=null && f.t!==0) return {label:"Frequency",val:(1000/f.t).toFixed(3)+" Hz"};
+    return null;
+ }},
+ { id:"db", name:"Decibel (Power Ratio)", fields:[{k:"pin",l:"Input Power (W)"},{k:"pout",l:"Output Power (W)"}], note:"dB = 10·log10(Pout/Pin)", solve:(f)=>{
+    if(f.pin!=null && f.pout!=null && f.pin>0 && f.pout>0) return {label:"Gain",val:(10*Math.log10(f.pout/f.pin)).toFixed(2)+" dB"};
+    return null;
+ }},
+];
+
+const SYMBOLS = [
+ {name:"Resistor", svg:`<line x1="0" y1="18" x2="8" y2="18"/><path d="M8 18l4-9 5 18 5-18 5 18 5-18 4 9" fill="none"/><line x1="45" y1="18" x2="52" y2="18"/>`, info:"Represents a resistor limiting current flow."},
+ {name:"Capacitor", svg:`<line x1="0" y1="18" x2="22" y2="18"/><line x1="22" y1="4" x2="22" y2="32"/><line x1="30" y1="4" x2="30" y2="32"/><line x1="30" y1="18" x2="52" y2="18"/>`, info:"Two parallel lines represent the plates of a capacitor."},
+ {name:"Inductor", svg:`<line x1="0" y1="18" x2="8" y2="18"/><path d="M8 18a5 5 0 0110 0a5 5 0 0110 0a5 5 0 0110 0a5 5 0 0110 0" fill="none"/><line x1="48" y1="18" x2="52" y2="18"/>`, info:"Coiled loops represent the inductor's windings."},
+ {name:"Diode", svg:`<line x1="0" y1="18" x2="18" y2="18"/><path d="M18 6l18 12-18 12z"/><line x1="36" y1="6" x2="36" y2="30"/><line x1="36" y1="18" x2="52" y2="18"/>`, info:"The triangle points in the direction current can flow."},
+ {name:"LED", svg:`<line x1="0" y1="18" x2="16" y2="18"/><path d="M16 6l16 12-16 12z"/><line x1="32" y1="6" x2="32" y2="30"/><line x1="32" y1="18" x2="52" y2="18"/><path d="M30 4l6-6M36 8l6-6" stroke-width="1.5"/>`, info:"Like a diode, with arrows showing emitted light."},
+ {name:"Zener Diode", svg:`<line x1="0" y1="18" x2="16" y2="18"/><path d="M16 6l16 12-16 12z"/><path d="M32 6h4v24h-4" fill="none"/><line x1="36" y1="18" x2="52" y2="18"/>`, info:"A diode symbol with bent bar ends, for voltage regulation."},
+ {name:"NPN Transistor", svg:`<circle cx="26" cy="18" r="16" fill="none"/><line x1="14" y1="10" x2="14" y2="26"/><line x1="14" y1="12" x2="30" y2="4"/><line x1="14" y1="24" x2="30" y2="32"/><path d="M24 27l6 5-2-7" />`, info:"Base, collector and emitter, with an outward arrow on the emitter."},
+ {name:"Battery", svg:`<line x1="0" y1="18" x2="18" y2="18"/><line x1="18" y1="6" x2="18" y2="30" stroke-width="3"/><line x1="26" y1="10" x2="26" y2="26" stroke-width="1.5"/><line x1="34" y1="6" x2="34" y2="30" stroke-width="3"/><line x1="42" y1="10" x2="42" y2="26" stroke-width="1.5"/><line x1="42" y1="18" x2="52" y2="18"/>`, info:"Alternating long and short lines represent cells in a battery."},
+ {name:"Ground", svg:`<line x1="26" y1="4" x2="26" y2="16"/><line x1="12" y1="16" x2="40" y2="16"/><line x1="17" y1="22" x2="35" y2="22"/><line x1="21" y1="28" x2="31" y2="28"/>`, info:"Shrinking horizontal bars represent the common ground reference."},
+ {name:"Switch (SPST)", svg:`<line x1="0" y1="24" x2="14" y2="24"/><circle cx="16" cy="24" r="2"/><line x1="18" y1="22" x2="38" y2="10"/><circle cx="40" cy="10" r="2"/><line x1="40" y1="10" x2="52" y2="10" stroke-dasharray="1 3"/><line x1="40" y1="24" x2="52" y2="24"/>`, info:"An open switch — closes the connection when activated."},
+ {name:"Motor", svg:`<line x1="0" y1="18" x2="10" y2="18"/><circle cx="26" cy="18" r="16" fill="none"/><text x="26" y="23" text-anchor="middle" font-size="14" stroke="none" fill="currentColor">M</text><line x1="42" y1="18" x2="52" y2="18"/>`, info:"A circled M represents any electric motor."},
+ {name:"Op-Amp", svg:`<path d="M10 4l32 14-32 14z" fill="none"/><text x="8" y="14" font-size="10" stroke="none" fill="currentColor">+</text><text x="8" y="26" font-size="10" stroke="none" fill="currentColor">−</text><line x1="42" y1="18" x2="52" y2="18"/>`, info:"A triangle amplifier symbol with inverting and non-inverting inputs."},
+ {name:"AND Gate", svg:`<path d="M10 4h10a14 14 0 010 28h-10z" fill="none"/><line x1="0" y1="10" x2="10" y2="10"/><line x1="0" y1="26" x2="10" y2="26"/><line x1="34" y1="18" x2="52" y2="18"/>`, info:"Output is HIGH only when all inputs are HIGH."},
+ {name:"OR Gate", svg:`<path d="M6 4q14 0 24 14q-10 14-24 14q6-14 0-28z" fill="none"/><line x1="0" y1="10" x2="9" y2="10"/><line x1="0" y1="26" x2="9" y2="26"/><line x1="30" y1="18" x2="52" y2="18"/>`, info:"Output is HIGH when at least one input is HIGH."},
+ {name:"NOT Gate", svg:`<path d="M8 4l24 14-24 14z" fill="none"/><circle cx="35" cy="18" r="3" fill="none"/><line x1="0" y1="18" x2="8" y2="18"/><line x1="38" y1="18" x2="52" y2="18"/>`, info:"Inverts the input — a small bubble denotes inversion."},
+ {name:"Fuse", svg:`<line x1="0" y1="18" x2="10" y2="18"/><rect x="10" y="10" width="26" height="16" rx="8" fill="none"/><line x1="10" y1="18" x2="36" y2="18"/><line x1="36" y1="18" x2="52" y2="18"/>`, info:"Breaks the circuit when current exceeds its rating."},
+];
+
+const PROJECTS = [
+ {name:"Automatic Night Lamp", diff:"Beginner", tags:["Arduino"], components:"LDR, resistor, relay, LED bulb", cost:"$5–10", skills:"Analog sensing, relay switching", desc:"A lamp that switches on automatically as ambient light fades."},
+ {name:"Smart Dustbin", diff:"Beginner", tags:["Arduino","Robotics"], components:"Ultrasonic sensor, servo motor, Arduino Uno", cost:"$12–18", skills:"Sensor reading, servo control", desc:"Lid opens automatically when a hand approaches."},
+ {name:"Temperature Monitor", diff:"Beginner", tags:["Arduino","IoT"], components:"DS18B20 sensor, LCD display, Arduino Uno", cost:"$10–15", skills:"Digital sensor buses, display output", desc:"Reads and displays live ambient temperature."},
+ {name:"Mini Audio Amplifier", diff:"Beginner", tags:["Audio"], components:"LM386 IC, capacitors, resistors, speaker", cost:"$6–10", skills:"Analog circuit assembly", desc:"A simple class-A amplifier for driving a small speaker."},
+ {name:"Bluetooth Speaker", diff:"Intermediate", tags:["Audio"], components:"Bluetooth audio module, amplifier IC, speaker, battery", cost:"$20–35", skills:"Audio circuits, power management", desc:"A portable speaker with wireless Bluetooth audio input."},
+ {name:"Line Following Robot", diff:"Intermediate", tags:["Robotics","Arduino"], components:"IR sensors, motor driver, DC motors, chassis", cost:"$25–40", skills:"Sensor calibration, motor control, PID basics", desc:"A robot chassis that follows a marked line on the floor."},
+ {name:"Home Automation", diff:"Intermediate", tags:["IoT","ESP32"], components:"ESP32, relay module, mobile app", cost:"$20–30", skills:"Wi-Fi programming, relay switching, app integration", desc:"Control household appliances remotely from a phone."},
+ {name:"IoT Weather Station", diff:"Intermediate", tags:["IoT","ESP32"], components:"ESP32, DHT22, BMP280, OLED display", cost:"$25–35", skills:"Sensor fusion, cloud data logging", desc:"Logs temperature, humidity and pressure to the cloud."},
+ {name:"Battery Monitor", diff:"Intermediate", tags:["Power"], components:"Voltage divider, ADC, microcontroller, display", cost:"$10–20", skills:"Analog measurement, calibration", desc:"Tracks battery voltage and estimates remaining charge."},
+ {name:"Smart Plant Monitor", diff:"Beginner", tags:["IoT","Arduino"], components:"Soil moisture sensor, LDR, Arduino, buzzer", cost:"$12–18", skills:"Analog sensing, threshold alerts", desc:"Alerts you when a plant needs water or more light."},
+ {name:"Obstacle Avoiding Robot", diff:"Advanced", tags:["Robotics"], components:"Ultrasonic sensor, servo, motor driver, DC motors", cost:"$30–45", skills:"Real-time control, servo scanning, motor logic", desc:"Scans ahead and steers around obstacles autonomously."},
+ {name:"ESP32 Web Server", diff:"Advanced", tags:["ESP32","IoT"], components:"ESP32, relays/sensors as needed", cost:"$8–15", skills:"Networking, HTML/JS on-device, GPIO control", desc:"Hosts a live control page for GPIO pins from any browser on the network."},
+];
+
+const DISCOVERIES = [
+ {title:"Gallium nitride power devices", tag:"Semiconductors", body:"GaN transistors are increasingly used in compact fast chargers, letting designers shrink power supplies while improving efficiency over silicon MOSFETs."},
+ {title:"RISC-V in embedded design", tag:"Microcontrollers", body:"Open instruction-set RISC-V cores are showing up in more low-cost microcontrollers, giving designers licensing-free alternatives to ARM cores."},
+ {title:"Solid-state battery progress", tag:"Batteries", body:"Solid electrolyte batteries promise higher energy density and better safety than liquid lithium-ion cells, though manufacturing at scale remains a challenge."},
+ {title:"Flexible and printed PCBs", tag:"PCB Technology", body:"Additive and flexible circuit manufacturing is enabling thinner, bendable electronics for wearables and compact IoT devices."},
+ {title:"Edge AI accelerators", tag:"AI Hardware", body:"Dedicated neural-processing blocks are appearing in mainstream microcontrollers, enabling on-device inference without a cloud connection."},
+ {title:"Advances in quantum sensing", tag:"Quantum Electronics", body:"Quantum sensors are moving from lab demonstrations toward practical uses in precision timing and magnetic field detection."},
+];
+
+const AI_RESPONSES = [
+ {q:["what is a transistor","transistor"], a:"A transistor is a semiconductor device used to amplify or switch electronic signals. Most designs use either a BJT (current-controlled) or a MOSFET (voltage-controlled) — small changes at the control terminal produce large changes in the current flowing through the device."},
+ {q:["how do i calculate led resistance","led resistor","led resistance"], a:"Use R = (Vsupply − Vforward) / Idesired. For a red LED (Vf ≈ 2V) on a 9V supply at 15mA: R = (9−2)/0.015 ≈ 467Ω — round up to the nearest standard value, like 470Ω. Try the LED Resistor calculator above for instant results."},
+ {q:["why is my amplifier clipping","amplifier clipping","clipping"], a:"Clipping happens when the output signal tries to swing beyond the amplifier's supply rails. Common causes: input signal too large for the gain set, insufficient supply voltage headroom, or a DC offset pushing the signal off-center. Try reducing gain or increasing supply voltage first."},
+ {q:["what mosfet should i use for switching","mosfet switching","which mosfet"], a:"For low-side switching driven directly from a microcontroller, look for a logic-level N-channel MOSFET with a low Vgs(th) (around 1–2V), sufficiently low Rds(on) at that gate voltage, and a current rating well above your load's actual draw."},
+ {q:["explain kirchhoff's law simply","kirchhoff","kirchhoff's law"], a:"Kirchhoff's Current Law: the current flowing into a junction equals the current flowing out — charge doesn't pile up anywhere. Kirchhoff's Voltage Law: the voltages around any closed loop in a circuit add up to zero, since energy gained equals energy lost."},
+ {q:["what is ohm's law","ohm's law","ohms law"], a:"Ohm's Law relates voltage, current and resistance: V = I × R. If you know any two of these values, you can always solve for the third — try the Ohm's Law tool in the Virtual Lab above."},
+ {q:["what is a capacitor"], a:"A capacitor stores energy in an electric field between two conductive plates. It resists sudden changes in voltage, which is why it's used for filtering, smoothing power supplies, and setting time delays alongside a resistor."},
+];
+
+/* ============================= STATE ============================= */
+let bookmarks = JSON.parse(localStorage.getItem("ew_bookmarks") || "[]");
+
+/* ============================= UTIL ============================= */
+function $(sel,ctx=document){return ctx.querySelector(sel);}
+function $all(sel,ctx=document){return [...ctx.querySelectorAll(sel)];}
+function saveBookmarks(){ localStorage.setItem("ew_bookmarks", JSON.stringify(bookmarks)); renderBookmarkCount(); renderDrawer(); }
+function isBookmarked(type,name){ return bookmarks.some(b=>b.type===type && b.name===name); }
+function toggleBookmark(type,name){
+  const idx = bookmarks.findIndex(b=>b.type===type && b.name===name);
+  if(idx>-1) bookmarks.splice(idx,1); else bookmarks.push({type,name,ts:Date.now()});
+  saveBookmarks();
+}
+function renderBookmarkCount(){
+  const el = $("#bookmarkCount");
+  if(bookmarks.length>0){ el.style.display="flex"; el.textContent = bookmarks.length; }
+  else el.style.display="none";
+}
+function findByName(name){ return COMPONENTS.find(c=>c.name.toLowerCase()===name.toLowerCase()); }
+
+/* ============================= THEME ============================= */
+function initTheme(){
+  const saved = localStorage.getItem("ew_theme") || "dark";
+  document.documentElement.setAttribute("data-theme", saved);
+  $("#themeToggle").addEventListener("click", ()=>{
+    const cur = document.documentElement.getAttribute("data-theme");
+    const next = cur === "light" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem("ew_theme", next);
+  });
+}
+
+/* ============================= NAV / MOBILE ============================= */
+function initNav(){
+  $("#hamburgerBtn").addEventListener("click", ()=>{
+    $("#navLinks").classList.toggle("mobile-open");
+  });
+  $all("#navLinks a").forEach(a=>a.addEventListener("click",()=>$("#navLinks").classList.remove("mobile-open")));
+}
+
+/* ============================= MODAL ============================= */
+function bookmarkIcon(saved){
+  return `<svg viewBox="0 0 24 24" fill="${saved?'currentColor':'none'}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>`;
+}
+function openComponentModal(comp){
+  const saved = isBookmarked("component", comp.name);
+  $("#modalBody").innerHTML = `
+    <span class="m-cat">${comp.category} Component</span>
+    <h3 id="modalTitle">${comp.name}</h3>
+    <p class="long">${comp.description}</p>
+    <div class="modal-grid">
+      <div class="mg-item"><span class="lbl">Unit / Symbol</span><span class="val">${comp.unit} · ${comp.symbol}</span></div>
+      <div class="mg-item"><span class="lbl">Common values</span><span class="val">${comp.values}</span></div>
+      <div class="mg-item"><span class="lbl">Applications</span><span class="val">${comp.applications}</span></div>
+      <div class="mg-item"><span class="lbl">Types</span><span class="val">${comp.types}</span></div>
+    </div>
+    <p class="long"><strong style="color:var(--text)">Beginner explanation:</strong> ${comp.beginner}</p>
+    <p class="long"><strong style="color:var(--text)">Engineering explanation:</strong> ${comp.engineering}</p>
+    <div class="tags">${comp.related.map(r=>`<span class="chip">${r}</span>`).join("")}</div>
+    <div style="margin-top:20px; display:flex; gap:10px;">
+      <button class="btn btn-ghost" id="modalBookmarkBtn">${saved?"★ Saved":"☆ Save to My Electronics"}</button>
+    </div>
+  `;
+  $("#modalBookmarkBtn").addEventListener("click", ()=>{
+    toggleBookmark("component", comp.name);
+    openComponentModal(comp);
+  });
+  $("#modalOverlay").classList.add("open");
+}
+function closeModal(){ $("#modalOverlay").classList.remove("open"); }
+function initModal(){
+  $("#modalClose").addEventListener("click", closeModal);
+  $("#modalOverlay").addEventListener("click", (e)=>{ if(e.target.id==="modalOverlay") closeModal(); });
+  document.addEventListener("keydown", (e)=>{ if(e.key==="Escape"){ closeModal(); closeDrawer(); } });
+}
+
+/* ============================= DRAWER (MY ELECTRONICS) ============================= */
+function openDrawer(){ $("#drawer").classList.add("open"); $("#drawerOverlay").classList.add("open"); }
+function closeDrawer(){ $("#drawer").classList.remove("open"); $("#drawerOverlay").classList.remove("open"); }
+function renderDrawer(){
+  const body = $("#drawerBody");
+  if(bookmarks.length===0){ body.innerHTML = `<div class="drawer-empty">Nothing saved yet. Bookmark components, projects, articles or calculators as you explore.</div>`; return; }
+  body.innerHTML = bookmarks.slice().reverse().map(b=>`
+    <div class="drawer-item">
+      <div><div class="di-title">${b.name}</div><div class="di-type">${b.type}</div></div>
+      <button class="bookmark-btn saved" data-remove-type="${b.type}" data-remove-name="${b.name}" aria-label="Remove">✕</button>
+    </div>`).join("");
+  $all("[data-remove-type]",body).forEach(btn=>btn.addEventListener("click",()=>{
+    toggleBookmark(btn.dataset.removeType, btn.dataset.removeName);
+  }));
+}
+function initDrawer(){
+  $("#bookmarkNavBtn").addEventListener("click", openDrawer);
+  $("#drawerOverlay").addEventListener("click", closeDrawer);
+  renderDrawer();
+  renderBookmarkCount();
+}
+
+/* ============================= UNIVERSE GRAPH ============================= */
+const UNIVERSE_NODES = [
+  {id:"root", label:"Electronics", x:280, y:60, info:"The root discipline — controlling the flow of electrons through components, circuits and systems.", tags:["Analog","Digital","Power","Embedded"]},
+  {id:"analog", label:"Analog", x:100, y:170, info:"Deals with continuously varying signals — amplifiers, filters, and op-amp based circuits live here.", tags:["Op-Amp","Filter","Amplifier"]},
+  {id:"digital", label:"Digital", x:230, y:170, info:"Signals represented as discrete 0/1 states — logic gates, microcontrollers, and digital ICs.", tags:["Logic IC","Microcontroller","Flip-flop"]},
+  {id:"power", label:"Power", x:360, y:170, info:"Concerned with efficiently converting and delivering electrical energy at scale.", tags:["MOSFET","IGBT","Transformer"]},
+  {id:"embedded", label:"Embedded", x:480, y:170, info:"Microcontroller-based systems dedicated to a specific task inside a larger product.", tags:["Arduino","ESP32","STM32"]},
+  {id:"comms", label:"Communication", x:60, y:290, info:"Getting information from one point to another — wired or wireless.", tags:["RF","Antenna","Modulation"]},
+  {id:"robotics", label:"Robotics", x:190, y:300, info:"Combines sensors, actuators and control logic to build machines that act in the physical world.", tags:["Motor Driver","Sensor","Servo"]},
+  {id:"iot", label:"IoT", x:320, y:300, info:"Internet-connected embedded devices that sense and report on the physical world.", tags:["ESP32","Cloud","Sensor"]},
+  {id:"audio", label:"Audio", x:450, y:300, info:"Circuits that capture, process, and reproduce sound.", tags:["Amplifier","Speaker","Op-Amp"]},
+  {id:"rf", label:"RF", x:540, y:230, info:"High-frequency electronics for wireless transmission and reception.", tags:["Antenna","Oscillator","Filter"]},
+];
+const UNIVERSE_LINKS = [["root","analog"],["root","digital"],["root","power"],["root","embedded"],["analog","comms"],["digital","robotics"],["digital","iot"],["power","audio"],["embedded","iot"],["embedded","rf"],["analog","rf"]];
+function renderUniverse(){
+  const svg = $("#universeSvg");
+  let html = "";
+  UNIVERSE_LINKS.forEach(([a,b])=>{
+    const A = UNIVERSE_NODES.find(n=>n.id===a), B = UNIVERSE_NODES.find(n=>n.id===b);
+    html += `<line class="u-link" x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}"/>`;
+  });
+  UNIVERSE_NODES.forEach(n=>{
+    html += `<g class="u-node" data-id="${n.id}" tabindex="0" role="button" aria-label="${n.label}">
+      <circle cx="${n.x}" cy="${n.y}" r="${n.id==='root'?30:26}" stroke-width="1.5"/>
+      <text x="${n.x}" y="${n.y+4}" text-anchor="middle">${n.label}</text>
+    </g>`;
+  });
+  svg.innerHTML = html;
+  function selectNode(id){
+    const n = UNIVERSE_NODES.find(x=>x.id===id);
+    $all(".u-node",svg).forEach(g=>g.classList.toggle("active", g.dataset.id===id));
+    $("#universeDetail").innerHTML = `<h3>${n.label}</h3><p>${n.info}</p><div class="tags">${n.tags.map(t=>`<span class="chip">${t}</span>`).join("")}</div>`;
+  }
+  $all(".u-node",svg).forEach(g=>{
+    g.addEventListener("click", ()=>selectNode(g.dataset.id));
+    g.addEventListener("keydown", (e)=>{ if(e.key==="Enter" || e.key===" "){ e.preventDefault(); selectNode(g.dataset.id); } });
+  });
+}
+
+/* ============================= COMPONENT EXPLORER ============================= */
+let activeCompCat = "All";
+function renderCompCatTabs(){
+  $("#compCatTabs").innerHTML = CATEGORIES.map(c=>`<button class="chip ${c===activeCompCat?'active':''}" data-cat="${c}">${c}</button>`).join("");
+  $all("[data-cat]").forEach(btn=>btn.addEventListener("click",()=>{ activeCompCat = btn.dataset.cat; renderCompCatTabs(); renderCompGrid(); }));
+}
+function renderCompGrid(filterText){
+  const list = COMPONENTS.filter(c=> (activeCompCat==="All"||c.category===activeCompCat) && (!filterText || c.name.toLowerCase().includes(filterText.toLowerCase())) );
+  $("#compGrid").innerHTML = list.map(c=>`
+    <div class="card comp-card" data-id="${c.id}">
+      <div class="cc-top">
+        <div class="cc-sym mono">${c.symbol}</div>
+        <button class="bookmark-btn ${isBookmarked('component',c.name)?'saved':''}" data-bm="${c.name}" aria-label="Bookmark ${c.name}">${bookmarkIcon(isBookmarked('component',c.name))}</button>
+      </div>
+      <h4>${c.name}</h4>
+      <div class="cc-cat">${c.category}</div>
+      <p>${c.description}</p>
+    </div>`).join("") || `<div class="sr-empty">No components match this filter.</div>`;
+  $all(".comp-card",$("#compGrid")).forEach(card=>{
+    card.addEventListener("click",(e)=>{
+      if(e.target.closest("[data-bm]")) return;
+      openComponentModal(COMPONENTS.find(c=>c.id===card.dataset.id));
+    });
+  });
+  $all("[data-bm]",$("#compGrid")).forEach(btn=>btn.addEventListener("click",(e)=>{
+    e.stopPropagation();
+    toggleBookmark("component", btn.dataset.bm);
+    renderCompGrid(filterText);
+  }));
+}
+
+/* ============================= 3D-ISH LAB ============================= */
+const LAB_PARTS = ["Resistor","Capacitor","LED","Diode","Transistor","IC","Arduino","ESP32","DC Motor"];
+function initLab(){
+  const tabs = $("#labPartTabs");
+  tabs.innerHTML = LAB_PARTS.map((p,i)=>`<button class="chip ${i===0?'active':''}" data-part="${p}">${p}</button>`).join("");
+  function selectPart(p){
+    $all("[data-part]",tabs).forEach(b=>b.classList.toggle("active", b.dataset.part===p));
+    $("#labObjName").textContent = p;
+    const comp = findByName(p) || findByName(p==="DC Motor"?"Motor":p) || findByName(p==="IC"?"555 Timer":p);
+    $("#labObjDesc").textContent = comp ? comp.beginner : "Drag to rotate this component and inspect it from different angles.";
+  }
+  $all("[data-part]",tabs).forEach(b=>b.addEventListener("click",()=>selectPart(b.dataset.part)));
+  selectPart("Resistor");
+
+  const stage = $("#labStage"), obj = $("#labObject");
+  let dragging=false, rx=-15, ry=25, lastX=0, lastY=0;
+  function apply(){ obj.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`; }
+  apply();
+  stage.addEventListener("pointerdown", e=>{ dragging=true; lastX=e.clientX; lastY=e.clientY; stage.style.cursor="grabbing"; });
+  window.addEventListener("pointerup", ()=>{ dragging=false; stage.style.cursor="grab"; });
+  window.addEventListener("pointermove", e=>{
+    if(!dragging) return;
+    ry += (e.clientX-lastX)*0.5; rx -= (e.clientY-lastY)*0.5;
+    lastX=e.clientX; lastY=e.clientY; apply();
+  });
+  let auto = setInterval(()=>{ if(!dragging){ ry += 0.3; apply(); } }, 40);
+}
+
+/* ============================= VIRTUAL LAB ============================= */
+function initOhmLab(){
+  const v=$("#ohmV"), r=$("#ohmR");
+  function update(){
+    const vv=parseFloat(v.value), rr=parseFloat(r.value);
+    $("#ohmVVal").textContent = vv.toFixed(1)+" V";
+    $("#ohmRVal").textContent = rr.toFixed(0)+" Ω";
+    $("#ohmIOut").textContent = (vv/rr*1000).toFixed(2)+" mA";
+  }
+  v.addEventListener("input",update); r.addEventListener("input",update); update();
+}
+function initLedLab(){
+  const v=$("#ledV"), r=$("#ledR"), bulb=$("#ledBulb"), status=$("#ledStatus");
+  const VF = 2.0;
+  function update(){
+    const vv=parseFloat(v.value), rr=parseFloat(r.value);
+    $("#ledVVal").textContent=vv.toFixed(1)+" V"; $("#ledRVal").textContent=rr.toFixed(0)+" Ω";
+    let ima = vv>VF ? ((vv-VF)/rr*1000) : 0;
+    bulb.className="led-bulb";
+    let state="OFF";
+    if(ima<=0.5){ bulb.classList.add("off"); state="OFF"; }
+    else if(ima<8){ bulb.classList.add("dim"); state="DIM"; }
+    else if(ima<25){ bulb.classList.add("normal"); state="NORMAL"; }
+    else { bulb.classList.add("bright"); state="BRIGHT"; if(ima>40) state="BRIGHT (risk of damage)"; }
+    status.textContent = `Current: ${ima.toFixed(1)} mA — ${state}`;
+  }
+  v.addEventListener("input",update); r.addEventListener("input",update); update();
+}
+function initVdivLab(){
+  const vin=$("#vdVin"), r1=$("#vdR1"), r2=$("#vdR2");
+  function update(){
+    const V=parseFloat(vin.value), R1=parseFloat(r1.value), R2=parseFloat(r2.value);
+    $("#vdVinVal").textContent=V.toFixed(1)+" V"; $("#vdR1Val").textContent=R1.toFixed(0)+" Ω"; $("#vdR2Val").textContent=R2.toFixed(0)+" Ω";
+    $("#vdOut").textContent = (V*R2/(R1+R2)).toFixed(2)+" V";
+  }
+  [vin,r1,r2].forEach(el=>el.addEventListener("input",update)); update();
+}
+function initRcLab(){
+  const r=$("#rcR"), c=$("#rcC");
+  function update(){
+    const R=parseFloat(r.value), C=parseFloat(c.value);
+    $("#rcRVal").textContent = R>=1000 ? (R/1000).toFixed(2)+" kΩ" : R.toFixed(0)+" Ω";
+    $("#rcCVal").textContent = C.toFixed(0)+" µF";
+    const tau = R*(C/1e6);
+    $("#rcOut").textContent = tau.toFixed(3)+" s";
+  }
+  r.addEventListener("input",update); c.addEventListener("input",update); update();
+}
+
+/* ============================= CALCULATORS ============================= */
+let activeCalc = CALCULATORS[0].id;
+function renderCalcTabs(){
+  $("#calcTabs").innerHTML = CALCULATORS.map(c=>`<button class="chip ${c.id===activeCalc?'active':''}" data-calc="${c.id}">${c.name}</button>`).join("");
+  $all("[data-calc]").forEach(b=>b.addEventListener("click",()=>{ activeCalc=b.dataset.calc; renderCalcTabs(); renderCalcPanels(); }));
+}
+function renderCalcPanels(){
+  const wrap = $("#calcPanels");
+  wrap.innerHTML = CALCULATORS.map(c=>`
+    <div class="calc-panel ${c.id===activeCalc?'active':''}" data-panel="${c.id}">
+      <div>
+        ${c.fields.map(f=>`<div class="field-row"><label>${f.l}</label><input type="number" step="any" data-field="${f.k}" data-calcid="${c.id}"></div>`).join("")}
+      </div>
+      <div class="calc-output">
+        <div class="co-label">${c.note}</div>
+        <div class="co-big" id="out-${c.id}">—</div>
+        <div class="co-note">Fill in the required fields above. Results update live.</div>
+      </div>
+    </div>`).join("");
+  CALCULATORS.forEach(c=>{
+    const inputs = $all(`[data-calcid="${c.id}"]`,wrap);
+    function runCalc(){
+      const f={};
+      inputs.forEach(inp=>{ f[inp.dataset.field] = inp.value===""?null:parseFloat(inp.value); if(f[inp.dataset.field]!=null && isNaN(f[inp.dataset.field])) f[inp.dataset.field]=null; });
+      const result = c.solve(f);
+      const out = $(`#out-${c.id}`,wrap);
+      if(result && isFinite(parseFloat(result.val))===false && !isNaN(parseFloat(result.val))===false && typeof result.val==="string" && result.val.includes("Infinity")){
+        out.textContent = "—";
+      } else if(result){
+        out.textContent = result.val;
+      } else {
+        out.textContent = "—";
+      }
+    }
+    inputs.forEach(inp=>inp.addEventListener("input",runCalc));
+  });
+}
+
+/* ============================= RESISTOR COLOR CODE ============================= */
+const RES_COLORS = [
+  {name:"Black", hex:"#1a1a1a", digit:0, mult:1},
+  {name:"Brown", hex:"#8B5A2B", digit:1, mult:10, tol:1, temp:100},
+  {name:"Red", hex:"#D9483A", digit:2, mult:100, tol:2, temp:50},
+  {name:"Orange", hex:"#E08A2A", digit:3, mult:1000, temp:15},
+  {name:"Yellow", hex:"#E5C93A", digit:4, mult:10000, temp:25},
+  {name:"Green", hex:"#4CAF6D", digit:5, mult:100000, tol:0.5},
+  {name:"Blue", hex:"#3E7CD6", digit:6, mult:1000000, tol:0.25},
+  {name:"Violet", hex:"#8A5FD1", digit:7, mult:10000000, tol:0.1},
+  {name:"Grey", hex:"#9AA0A6", digit:8, mult:100000000, tol:0.05},
+  {name:"White", hex:"#F2F2F2", digit:9, mult:1000000000},
+  {name:"Gold", hex:"#D4AF37", mult:0.1, tol:5},
+  {name:"Silver", hex:"#C0C0C0", mult:0.01, tol:10},
+];
+let bandMode="forward", bandCount=4;
+function bandOptions(kind){
+  const list = kind==="mult" ? RES_COLORS : kind==="tol" ? RES_COLORS.filter(c=>c.tol!=null) : RES_COLORS.filter(c=>c.digit!=null);
+  return list.map(c=>`<option value="${c.name}">${c.name}</option>`).join("");
+}
+function renderResistorControls(){
+  const fc = $("#forwardControls");
+  let rows = [];
+  if(bandCount===4){
+    rows = [["Band 1 (digit)","digit1","digit"],["Band 2 (digit)","digit2","digit"],["Multiplier","mult","mult"],["Tolerance","tol","tol"]];
+  } else if(bandCount===5){
+    rows = [["Band 1","digit1","digit"],["Band 2","digit2","digit"],["Band 3","digit3","digit"],["Multiplier","mult","mult"],["Tolerance","tol","tol"]];
+  } else {
+    rows = [["Band 1","digit1","digit"],["Band 2","digit2","digit"],["Band 3","digit3","digit"],["Multiplier","mult","mult"],["Tolerance","tol","tol"],["Temp. Coeff.","temp","temp"]];
+  }
+  fc.innerHTML = rows.map(([label,key,kind])=>`
+    <div class="field-row"><label>${label}</label>
+      <select data-band="${key}">${kind==="temp"?RES_COLORS.filter(c=>c.temp!=null).map(c=>`<option value="${c.name}">${c.name}</option>`).join(""):bandOptions(kind)}</select>
+    </div>`).join("");
+  $all("[data-band]",fc).forEach(sel=>sel.addEventListener("change",computeForward));
+  computeForward();
+}
+function colorByName(n){ return RES_COLORS.find(c=>c.name===n); }
+function computeForward(){
+  const get = k=>{ const el=$(`[data-band="${k}"]`); return el? colorByName(el.value): null; };
+  let digits=[], mult, tol;
+  if(bandCount===4){ digits=[get("digit1"),get("digit2")]; mult=get("mult"); tol=get("tol"); }
+  else { digits=[get("digit1"),get("digit2"),get("digit3")]; mult=get("mult"); tol=get("tol"); }
+  if(digits.some(d=>!d) || !mult){ drawResistor([]); return; }
+  const digitStr = digits.map(d=>d.digit).join("");
+  const value = parseInt(digitStr,10) * mult.mult;
+  $("#resistorValueOut").textContent = formatOhms(value);
+  $("#resistorToleranceOut").textContent = "Tolerance: ± " + (tol? tol.tol : 20) + "%";
+  const bandColors = [...digits.map(d=>d.hex), mult.hex, tol?tol.hex:"#00000000"];
+  drawResistor(bandColors);
+}
+function formatOhms(v){
+  if(v>=1e9) return (v/1e9).toFixed(2)+" GΩ";
+  if(v>=1e6) return (v/1e6).toFixed(2)+" MΩ";
+  if(v>=1e3) return (v/1e3).toFixed(2)+" kΩ";
+  return v.toFixed(2)+" Ω";
+}
+function drawResistor(colors){
+  const g = $("#resistorBands");
+  const n = colors.length || bandCount;
+  const spacing = 160/(n+1);
+  g.innerHTML = colors.map((c,i)=>`<rect x="${50+spacing*(i+1)-5}" y="10" width="10" height="50" fill="${c}"/>`).join("");
+}
+function reverseToBands(ohms){
+  if(!isFinite(ohms) || ohms<=0){ $("#resistorValueOut").textContent="— Ω"; $("#resistorToleranceOut").textContent="Tolerance: —"; drawResistor([]); return; }
+  let exp = 0, val = ohms;
+  while(val>=100){ val/=10; exp++; }
+  while(val<10 && exp>0){ val*=10; exp--; }
+  const digitsNeeded = bandCount===4?2:3;
+  let intPart = Math.round(val*(digitsNeeded===3?10:1));
+  let digitStr = String(intPart).padStart(digitsNeeded,"0").slice(0,digitsNeeded);
+  const multExp = exp - (digitsNeeded-1);
+  const multColor = RES_COLORS.find(c=>c.mult === Math.pow(10,multExp)) || RES_COLORS[0];
+  const digitColors = digitStr.split("").map(d=>RES_COLORS.find(c=>c.digit===parseInt(d,10)));
+  $("#resistorValueOut").textContent = formatOhms(ohms);
+  $("#resistorToleranceOut").textContent = "Tolerance: ± 5% (assumed)";
+  drawResistor([...digitColors.map(d=>d.hex), multColor.hex, "#D4AF37"]);
+}
+function initResistorTool(){
+  renderResistorControls();
+  $all("[data-bandmode]").forEach(btn=>btn.addEventListener("click",()=>{
+    bandMode = btn.dataset.bandmode;
+    $all("[data-bandmode]").forEach(b=>b.classList.toggle("active", b===btn));
+    $("#forwardControls").style.display = bandMode==="forward"?"grid":"none";
+    $("#reverseControls").style.display = bandMode==="reverse"?"block":"none";
+    if(bandMode==="forward") computeForward();
+  }));
+  $all("[data-bandcount]").forEach(btn=>btn.addEventListener("click",()=>{
+    bandCount = parseInt(btn.dataset.bandcount,10);
+    $all("[data-bandcount]").forEach(b=>b.classList.toggle("active", b===btn));
+    renderResistorControls();
+  }));
+  $("#reverseOhms").addEventListener("input",(e)=> reverseToBands(parseFloat(e.target.value)) );
+}
+
+/* ============================= SYMBOL LIBRARY ============================= */
+function renderSymbols(){
+  $("#symbolGrid").innerHTML = SYMBOLS.map((s,i)=>`
+    <div class="card symbol-card" data-sym="${i}" tabindex="0" role="button">
+      <svg viewBox="0 0 52 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">${s.svg}</svg>
+      <span>${s.name}</span>
+    </div>`).join("");
+  $all("[data-sym]").forEach(card=>{
+    card.addEventListener("click",()=>{
+      const s = SYMBOLS[card.dataset.sym];
+      $("#modalBody").innerHTML = `<span class="m-cat">Circuit Symbol</span><h3 id="modalTitle">${s.name}</h3>
+        <div style="padding:24px; background:var(--panel2); border-radius:8px; margin:16px 0; display:flex; justify-content:center;">
+          <svg viewBox="0 0 52 36" width="140" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">${s.svg}</svg>
+        </div>
+        <p class="long">${s.info}</p>`;
+      $("#modalOverlay").classList.add("open");
+    });
+  });
+}
+
+/* ============================= ACADEMY ============================= */
+const ACADEMY = {
+  Beginner:["Voltage","Current","Resistance","Power","Ohm's Law","Kirchhoff's Laws","Series and parallel circuits"],
+  Intermediate:["Diodes","Transistors","Amplifiers","Filters","Oscillators","Digital logic"],
+  Advanced:["MOSFET design","Power electronics","Embedded systems","Signal processing","RF","PCB design","Control systems"],
+};
+function renderAcademy(){
+  $("#academyCols").innerHTML = Object.entries(ACADEMY).map(([level,topics])=>`
+    <div class="academy-col card">
+      <h3>${level}</h3>
+      ${topics.map(t=>`<div class="topic-row"><span>${t}</span></div>`).join("")}
+    </div>`).join("");
+}
+
+/* ============================= PROJECTS ============================= */
+let activeProjFilter = "All";
+const PROJ_FILTERS = ["All","Beginner","Intermediate","Advanced","Arduino","ESP32","IoT","Robotics","Audio","Power"];
+function renderProjFilters(){
+  $("#projectFilters").innerHTML = PROJ_FILTERS.map(f=>`<button class="chip ${f===activeProjFilter?'active':''}" data-pf="${f}">${f}</button>`).join("");
+  $all("[data-pf]").forEach(b=>b.addEventListener("click",()=>{ activeProjFilter=b.dataset.pf; renderProjFilters(); renderProjects(); }));
+}
+function renderProjects(){
+  const list = PROJECTS.filter(p=> activeProjFilter==="All" || p.diff===activeProjFilter || p.tags.includes(activeProjFilter));
+  $("#projectGrid").innerHTML = list.map(p=>`
+    <div class="card proj-card">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+        <span class="pc-diff diff-${p.diff.toLowerCase()}">${p.diff}</span>
+        <button class="bookmark-btn ${isBookmarked('project',p.name)?'saved':''}" data-bmp="${p.name}" aria-label="Bookmark ${p.name}">${bookmarkIcon(isBookmarked('project',p.name))}</button>
+      </div>
+      <h4>${p.name}</h4>
+      <p>${p.desc}</p>
+      <div class="proj-meta"><span>${p.cost}</span><span>${p.tags.join(", ")}</span></div>
+    </div>`).join("") || `<div class="sr-empty">No projects match this filter.</div>`;
+  $all("[data-bmp]",$("#projectGrid")).forEach(btn=>btn.addEventListener("click",()=>{ toggleBookmark("project",btn.dataset.bmp); renderProjects(); }));
+}
+
+/* ============================= COMPARISON ============================= */
+function renderCompareSelects(){
+  const opts = COMPONENTS.map(c=>`<option value="${c.id}">${c.name}</option>`).join("");
+  $("#compareA").innerHTML = opts; $("#compareB").innerHTML = opts;
+  $("#compareA").value = "bjt"; $("#compareB").value = "mosfet";
+  renderCompareTable();
+  $("#compareA").addEventListener("change",renderCompareTable);
+  $("#compareB").addEventListener("change",renderCompareTable);
+}
+function renderCompareTable(){
+  const a = COMPONENTS.find(c=>c.id===$("#compareA").value), b = COMPONENTS.find(c=>c.id===$("#compareB").value);
+  const rows = [
+    ["Category", a.category, b.category],
+    ["Control / unit", a.unit, b.unit],
+    ["Typical values", a.values, b.values],
+    ["Applications", a.applications, b.applications],
+    ["Types", a.types, b.types],
+    ["Plain explanation", a.beginner, b.beginner],
+  ];
+  $("#compareTable").innerHTML = `<tr><td></td><td style="color:var(--text); font-weight:600;">${a.name}</td><td style="color:var(--text); font-weight:600;">${b.name}</td></tr>` +
+    rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("");
+}
+
+/* ============================= DISCOVERIES ============================= */
+function renderDiscoveries(){
+  $("#discoveryGrid").innerHTML = DISCOVERIES.map(d=>`
+    <div class="card">
+      <span class="disc-tag mono">${d.tag}</span>
+      <h4 style="font-family:var(--disp); font-size:16.5px; margin:10px 0 8px;">${d.title}</h4>
+      <p style="font-size:13.5px; color:var(--dim);">${d.body}</p>
+    </div>`).join("");
+}
+
+/* ============================= ELECTRO AI ============================= */
+function aiAnswer(query){
+  const q = query.toLowerCase().trim();
+  let best=null;
+  for(const r of AI_RESPONSES){ if(r.q.some(k=>q.includes(k))){ best=r; break; } }
+  return best ? best.a : "I don't have a local answer for that yet — try one of the suggested questions, or search the Component Explorer above for related terms.";
+}
+function aiPushMsg(text, who){
+  const div = document.createElement("div");
+  div.className = "ai-msg "+who;
+  div.textContent = text;
+  $("#aiBody").appendChild(div);
+  $("#aiBody").scrollTop = $("#aiBody").scrollHeight;
+}
+function initAI(){
+  $("#aiSuggest").innerHTML = AI_RESPONSES.slice(0,5).map(r=>`<button class="chip" data-aiq="${r.q[0]}">${r.q[0].charAt(0).toUpperCase()+r.q[0].slice(1)}</button>`).join("");
+  function ask(text){
+    if(!text.trim()) return;
+    aiPushMsg(text,"user");
+    setTimeout(()=>aiPushMsg(aiAnswer(text),"bot"), 250);
+    $("#aiInput").value="";
+  }
+  $("#aiSend").addEventListener("click",()=>ask($("#aiInput").value));
+  $("#aiInput").addEventListener("keydown",(e)=>{ if(e.key==="Enter") ask($("#aiInput").value); });
+  $all("[data-aiq]").forEach(b=>b.addEventListener("click",()=>ask(b.dataset.aiq)));
+}
+
+/* ============================= SEARCH ============================= */
+const SEARCH_TABS = ["Overview","Components","Concepts","Circuits","Projects","Calculators"];
+let activeSrTab = "Overview";
+function doSearch(query){
+  const q = query.trim().toLowerCase();
+  const panel = $("#search-results-panel");
+  if(!q){ panel.classList.remove("open"); return; }
+  panel.classList.add("open");
+  $("#srTabs").innerHTML = SEARCH_TABS.map(t=>`<div class="sr-tab ${t===activeSrTab?'active':''}" data-srtab="${t}">${t}</div>`).join("");
+  $all("[data-srtab]").forEach(t=>t.addEventListener("click",()=>{ activeSrTab=t.dataset.srtab; doSearch(query); }));
+  const matchedComponents = COMPONENTS.filter(c=>c.name.toLowerCase().includes(q) || c.category.toLowerCase().includes(q));
+  const matchedProjects = PROJECTS.filter(p=>p.name.toLowerCase().includes(q) || p.tags.some(t=>t.toLowerCase().includes(q)));
+  const matchedCalcs = CALCULATORS.filter(c=>c.name.toLowerCase().includes(q));
+  const concepts = [].concat(...Object.entries(ACADEMY).map(([lvl,ts])=>ts.filter(t=>t.toLowerCase().includes(q)).map(t=>({t,lvl}))));
+  let body = "";
+  if(activeSrTab==="Overview"){
+    const first = matchedComponents[0];
+    if(first){ body = `<div class="sr-item"><h4>${first.name}</h4><p>${first.description}</p></div>`; }
+    body += [...matchedComponents.slice(1,4).map(c=>`<div class="sr-item" data-goto-comp="${c.id}"><h4>${c.name}</h4><p>${c.category}</p></div>`),
+             ...matchedProjects.slice(0,2).map(p=>`<div class="sr-item"><h4>${p.name} <span class="mono" style="font-size:11px;color:var(--dim2)">project</span></h4><p>${p.desc}</p></div>`)].join("");
+    if(!first && matchedProjects.length===0 && matchedCalcs.length===0 && concepts.length===0) body = `<div class="sr-empty">No results for "${query}" yet — try a component, project, or concept name.</div>`;
+  } else if(activeSrTab==="Components"){
+    body = matchedComponents.map(c=>`<div class="sr-item" data-goto-comp="${c.id}"><h4>${c.name}</h4><p>${c.description}</p></div>`).join("") || `<div class="sr-empty">No component matches.</div>`;
+  } else if(activeSrTab==="Concepts"){
+    body = concepts.map(c=>`<div class="sr-item"><h4>${c.t}</h4><p>${c.lvl} · Electronics Academy</p></div>`).join("") || `<div class="sr-empty">No concept matches.</div>`;
+  } else if(activeSrTab==="Circuits"){
+    const circuits = ["LED circuit","Voltage divider","Transistor switch","Common emitter amplifier","Op-amp amplifier","555 timer","Bridge rectifier","RC filter","LC filter"].filter(c=>c.toLowerCase().includes(q));
+    body = circuits.map(c=>`<div class="sr-item"><h4>${c}</h4><p>Example circuit diagram</p></div>`).join("") || `<div class="sr-empty">No circuit matches.</div>`;
+  } else if(activeSrTab==="Projects"){
+    body = matchedProjects.map(p=>`<div class="sr-item"><h4>${p.name}</h4><p>${p.desc}</p></div>`).join("") || `<div class="sr-empty">No project matches.</div>`;
+  } else if(activeSrTab==="Calculators"){
+    body = matchedCalcs.map(c=>`<div class="sr-item" data-goto-calc="${c.id}"><h4>${c.name}</h4><p>${c.note}</p></div>`).join("") || `<div class="sr-empty">No calculator matches.</div>`;
+  }
+  $("#srBody").innerHTML = body;
+  $all("[data-goto-comp]",$("#srBody")).forEach(el=>el.addEventListener("click",()=>{
+    openComponentModal(COMPONENTS.find(c=>c.id===el.dataset.gotoComp));
+  }));
+  $all("[data-goto-calc]",$("#srBody")).forEach(el=>el.addEventListener("click",()=>{
+    activeCalc = el.dataset.gotoCalc; renderCalcTabs(); renderCalcPanels();
+    document.getElementById("calculators").scrollIntoView({behavior:"smooth"});
+  }));
+}
+function initSearch(){
+  const input = $("#heroSearch");
+  input.addEventListener("input",()=>doSearch(input.value));
+  $("#heroSearchBtn").addEventListener("click",()=>doSearch(input.value));
+  $all(".suggest-chip").forEach(chip=>chip.addEventListener("click",()=>{ input.value=chip.dataset.q; doSearch(chip.dataset.q); input.focus(); }));
+}
+
+/* ============================= CONTACT FORM ============================= */
+function initContact(){
+  $("#contactForm").addEventListener("submit",(e)=>{
+    e.preventDefault();
+    const name=$("#cName").value.trim(), email=$("#cEmail").value.trim(), subject=$("#cSubject").value.trim(), msg=$("#cMessage").value.trim();
+    const status = $("#formStatus");
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    if(!name || !emailOk || !subject || !msg){
+      status.className = "form-status show err";
+      status.textContent = "Please fill in every field with a valid email address.";
+      return;
+    }
+    status.className = "form-status show ok";
+    status.textContent = "Message validated. (This form is frontend-only — no message was actually sent.)";
+    e.target.reset();
+  });
+}
+
+/* ============================= INIT ============================= */
+document.addEventListener("DOMContentLoaded", ()=>{
+  initTheme(); initNav(); initModal(); initDrawer();
+  renderUniverse();
+  renderCompCatTabs(); renderCompGrid();
+  initLab();
+  initOhmLab(); initLedLab(); initVdivLab(); initRcLab();
+  renderCalcTabs(); renderCalcPanels();
+  initResistorTool();
+  renderSymbols();
+  renderAcademy();
+  renderProjFilters(); renderProjects();
+  renderCompareSelects();
+  renderDiscoveries();
+  initAI();
+  initSearch();
+  initContact();
+});
+</script>
+
+</body>
+</html>
+
+</body>
+</html>
